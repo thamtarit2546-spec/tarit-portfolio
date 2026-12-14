@@ -1,0 +1,1198 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>Tarit Portfolio</title><meta name="description" content="Portfolio of Tarit: graphic design, video editing, TouchDesigner, photography and live production."><meta property="og:title" content="Tarit Portfolio"><meta property="og:image" content="img/ember-grove.jpg"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Anton&family=Bebas+Neue&family=Kanit:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: phone-width app shell (max 480px), hash-routed views, fixed tab bar. The portfolio is a record: Project 01 is Side A, Project 02 is Side B. Electric blue, condensed caps, outlined type, vinyl. Single committed look. */
+:root {
+  --blue: #0A47C2;
+  --purple: #5A1FF0;
+  --red: #B00A0A;
+  --deep: #063A9E;
+  --ink: #0B0B0D;
+  --paper: #FFFFFF;
+  --gold: #FFD84D;
+  --cyan: #3FD9E8;
+  --label: #C8443C;
+  --night: #050B1F;
+  --led-g: #4BE37A;
+  --view-bg: var(--blue);
+  --f-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --f-caps: "Bebas Neue", "Oswald", "Arial Narrow", "Kanit", sans-serif;
+  --film: #16121C;
+  --f-body: "Kanit", "Noto Sans Thai", "Tahoma", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--night); color: var(--paper); }
+body { font-family: var(--f-body); font-size: 16px; line-height: 1.55; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+.shell { max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--view-bg); position: relative; overflow-x: hidden; transition: background .45s ease; box-shadow: 0 0 120px rgba(0,0,0,.6); isolation: isolate; }
+.shell::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 50; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+body[data-view="p01"] { --view-bg: var(--purple); }
+body[data-view="p02"] { --view-bg: var(--deep); }
+body[data-view="contact"] { --view-bg: var(--red); }
+body[data-view="p03"] { --view-bg: var(--film); }
+body[data-view="p04"] { --view-bg: #0E0B1A; }
+body[data-view="p05"] { --view-bg: #1C1410; }
+body[data-view="p06"] { --view-bg: #101418; }
+
+/* Side F: MV producer (clapperboard, school greens) */
+.p06 .outline { -webkit-text-stroke-color: #C6E85A; }
+.p06 .chip { border-color: #C6E85A; color: #C6E85A; }
+.p06 .chip:hover { background: #C6E85A; color: #101418; }
+.clap { height: 16px; background: repeating-linear-gradient(-45deg, #fff 0 14px, #101418 14px 28px); border-radius: 3px; animation: clapslide 2.4s linear infinite; background-size: 40px 16px; }
+@keyframes clapslide { to { background-position: 40px 0; } }
+.yt { position: relative; display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 36px rgba(0,0,0,.45); }
+.yt img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; transition: transform .5s; }
+.yt:hover img { transform: scale(1.04); }
+.yt .play { position: absolute; inset: 0; display: grid; place-items: center; }
+.yt .play span { width: 68px; height: 48px; border-radius: 12px; background: #FF0033; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.4); transition: transform .2s; }
+.yt:hover .play span { transform: scale(1.1); }
+.yt-meta { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.yt-meta b { font-weight: 600; font-size: 15px; }
+.yt-meta span { font-family: var(--f-caps); font-size: 15px; letter-spacing: .1em; opacity: .7; flex: none; }
+.board { border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.4); }
+.board img { width: 100%; display: block; }
+.masonry { columns: 2; column-gap: 12px; }
+.masonry button { display: block; width: 100%; margin: 0 0 12px; break-inside: avoid; border-radius: 12px; overflow: hidden; }
+.masonry img { width: 100%; display: block; transition: transform .5s; }
+.masonry button:hover img { transform: scale(1.05); }
+
+/* Side E: photography (fisheye, candlelight) */
+.p05 .phero::after { background: radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(28,20,16,.55) 75%), linear-gradient(to bottom, transparent 45%, #1C1410 97%); }
+.p05 .outline { -webkit-text-stroke-color: #F2C38B; }
+.p05 { display: flex; flex-direction: column; }
+.p05 > :nth-child(3), .p05 > :nth-child(4) { order: 5; }
+.p05 > :nth-child(6) { order: 9; }
+.p05 .chip { border-color: #F2C38B; color: #F2C38B; }
+.p05 .chip:hover { background: #F2C38B; color: #1C1410; }
+.peep { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.peep button { border-radius: 50%; overflow: hidden; aspect-ratio: 1; box-shadow: 0 0 0 3px #1C1410, 0 0 0 5px rgba(242,195,139,.45), 0 16px 30px rgba(0,0,0,.4); transition: transform .3s; }
+.peep button:hover { transform: scale(1.04) rotate(-2deg); }
+.peep img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.peep button.wide { grid-column: 1 / -1; aspect-ratio: 3/2; border-radius: 50% / 48%; }
+.flame { display: inline-block; width: 8px; height: 12px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: radial-gradient(circle at 50% 70%, #fff6d0, #F2C38B 55%, #E06A2B); animation: flicker 1.6s ease-in-out infinite; }
+@keyframes flicker { 0%,100% { transform: scale(1) rotate(-3deg); opacity: 1; } 40% { transform: scale(.85, 1.1) rotate(3deg); opacity: .85; } 70% { transform: scale(1.05, .95); } }
+
+/* Side D: Instagram channel */
+.ighero { position: relative; height: 620px; overflow: hidden; }
+.ighero::before { content: ""; position: absolute; inset: -40%; background: conic-gradient(from 0deg, #FF4FD8, #7A3CFF, #3FD9E8, #FFD84D, #FF7A45, #FF4FD8); filter: blur(60px) saturate(1.2); opacity: .55; animation: spin 18s linear infinite; }
+.ighero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(14,11,26,.2), transparent 30%, transparent 55%, #0E0B1A 96%); }
+.phone { position: absolute; z-index: 1; left: 50%; top: 40px; width: 250px; aspect-ratio: 540/918; margin-left: -125px; border-radius: 34px; border: 7px solid #111; background: #000; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.15); transform: rotate(-4deg); animation: floaty 5s ease-in-out infinite; }
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+@keyframes floaty { 50% { transform: rotate(-4deg) translateY(-10px); } }
+.ighero .txt { position: absolute; left: 0; right: 0; bottom: 20px; z-index: 2; display: flex; flex-direction: column; gap: 6px; }
+.ighero h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(56px, 16vw, 72px); line-height: .95; }
+.grad-text { background: linear-gradient(90deg, #FF4FD8, #FFD84D); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.tiles button { position: relative; overflow: hidden; }
+.tiles img { width: 100%; aspect-ratio: 241/320; object-fit: cover; display: block; transition: transform .5s; }
+.tiles button:hover img { transform: scale(1.06); }
+.p04 .chip { border-color: #FF4FD8; color: #FF8FE6; }
+.p04 .chip:hover { background: #FF4FD8; color: #0E0B1A; }
+.wideclip video { aspect-ratio: 16/9; }
+.btn.ig { border: 0; color: #fff; background: linear-gradient(90deg, #FF4FD8, #7A3CFF); }
+
+/* Side C: film strip, episodes */
+.ep-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ep-n { font-family: var(--f-display); font-size: 22px; letter-spacing: .04em; background: var(--gold); color: var(--ink); padding: 4px 10px 2px; border-radius: 4px; }
+.tcode { font-family: var(--f-caps); font-size: 17px; letter-spacing: .12em; opacity: .75; font-variant-numeric: tabular-nums; }
+.film { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 16px 12px; border-radius: 8px; scrollbar-width: none;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 9px, rgba(255,255,255,.7) 9px 17px, transparent 17px 26px) left 6px / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 9px, rgba(255,255,255,.7) 9px 17px, transparent 17px 26px) left calc(100% - 6px) / 100% 5px no-repeat,
+    #050407; }
+.film::-webkit-scrollbar { display: none; }
+.film button { position: relative; flex: 0 0 74%; scroll-snap-align: center; border-radius: 3px; overflow: hidden; }
+.film img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.film button:hover img { transform: scale(1.05); }
+.film .tc { position: absolute; left: 6px; top: 6px; font-family: var(--f-caps); font-size: 15px; letter-spacing: .1em; background: rgba(0,0,0,.7); padding: 3px 7px 1px; border-radius: 3px; font-variant-numeric: tabular-nums; }
+.swipe { font-family: var(--f-caps); font-size: 15px; letter-spacing: .14em; opacity: .6; text-align: right; }
+.tv { position: relative; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; background: radial-gradient(circle at 30% 30%, #2a3f8f, #0b1235 70%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.12); }
+.tv::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 2px, transparent 2px 4px); }
+.tv .live { position: absolute; left: 12px; top: 12px; font-family: var(--f-caps); font-size: 15px; letter-spacing: .12em; background: var(--red); padding: 4px 8px 2px; border-radius: 3px; display: inline-flex; align-items: center; gap: 6px; }
+.tv .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: blink 1.2s steps(2) infinite; }
+.tv .pip { position: absolute; right: 12px; top: 12px; width: 30%; aspect-ratio: 16/9; border: 2px solid rgba(255,255,255,.7); border-radius: 4px; background: rgba(255,255,255,.08); display: grid; place-items: center; font-family: var(--f-caps); font-size: 13px; letter-spacing: .1em; opacity: .85; }
+.tv .lower { position: absolute; left: 0; right: 18%; bottom: 14%; display: flex; }
+.tv .lower b { background: var(--gold); color: var(--ink); font-family: var(--f-caps); font-weight: 400; font-size: 18px; padding: 6px 10px 3px; }
+.tv .lower span { flex: 1; background: rgba(255,255,255,.95); color: var(--ink); font-weight: 600; font-size: 14px; padding: 6px 10px 4px; }
+.tv .tick { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink); font-family: var(--f-caps); font-size: 14px; letter-spacing: .08em; padding: 5px 0 3px; overflow: hidden; white-space: nowrap; }
+.tv .tick i { display: inline-block; font-style: normal; animation: marquee 14s linear infinite; padding-left: 100%; }
+.p03 .chip { border-color: var(--gold); color: var(--gold); }
+.p03 .chip:hover { background: var(--gold); color: var(--ink); }
+
+.view { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
+.view[hidden] { display: none !important; }
+.view > * { animation: enter .5s cubic-bezier(.2,.7,.2,1) both; }
+.view > *:nth-child(2) { animation-delay: .06s; }
+.view > *:nth-child(3) { animation-delay: .12s; }
+.view > *:nth-child(4) { animation-delay: .18s; }
+.view > *:nth-child(n+5) { animation-delay: .22s; }
+@keyframes enter { from { opacity: .001; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.pad { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.section { display: flex; flex-direction: column; gap: 14px; padding-block: 20px; position: relative; }
+
+.h-xl { font-family: var(--f-caps); font-weight: 400; font-size: clamp(64px, 19vw, 92px); line-height: .86; text-wrap: balance; }
+.h-sec { font-family: var(--f-caps); font-weight: 400; font-size: 40px; line-height: 1; margin: 0; display: flex; align-items: baseline; gap: 10px; }
+.h-sec small { font-family: var(--f-caps); font-size: 16px; letter-spacing: .14em; opacity: .55; }
+.outline { color: transparent; -webkit-text-stroke: 1.5px var(--paper); }
+.eyebrow { font-family: var(--f-body); font-weight: 700; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; opacity: .85; display: inline-flex; align-items: center; gap: 8px; }
+.muted { opacity: .82; }
+.small { font-size: 14px; }
+.note { font-size: 13px; opacity: .78; margin: 0; }
+.dots { background-image: radial-gradient(rgba(255,255,255,.11) 1.2px, transparent 1.7px); background-size: 12px 12px; }
+
+/* equalizer */
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.eq i { width: 3px; height: 100%; background: currentColor; transform-origin: bottom; animation: eq .9s ease-in-out infinite; }
+.eq i:nth-child(2) { animation-duration: .7s; animation-delay: -.2s; }
+.eq i:nth-child(3) { animation-duration: 1.1s; animation-delay: -.5s; }
+.eq i:nth-child(4) { animation-duration: .8s; animation-delay: -.35s; }
+@keyframes eq { 0%,100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+body.paused .eq i { animation-play-state: paused; }
+
+/* vinyl */
+.vinyl { position: absolute; aspect-ratio: 1; border-radius: 50%; max-width: none;
+  background:
+    radial-gradient(circle, var(--ink) 0 1.4%, transparent 1.5%),
+    radial-gradient(circle, transparent 0 15%, rgba(255,255,255,.9) 15.2% 15.6%, transparent 15.8%),
+    radial-gradient(circle, var(--label) 0 17%, transparent 17.2%),
+    conic-gradient(from 30deg, transparent 0 10%, rgba(255,255,255,.08) 14%, transparent 20% 60%, rgba(255,255,255,.06) 64%, transparent 70%),
+    repeating-radial-gradient(circle, #111114 0 6px, #2a2a30 6px 7px),
+    var(--ink);
+  box-shadow: 0 30px 60px rgba(0,0,0,.45);
+  animation: spin 6s linear infinite; pointer-events: none; }
+.vinyl.slow { animation-duration: 24s; }
+.vinyl svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+@keyframes spin { to { transform: rotate(360deg); } }
+body.paused .vinyl.deck { animation-play-state: paused; }
+
+/* home hero */
+.topbar { display: flex; justify-content: space-between; align-items: center; padding-block: 18px 6px; }
+.topbar b { font-weight: 700; font-size: 15px; }
+.topbar span { font-family: var(--f-caps); font-size: 18px; letter-spacing: .18em; opacity: .8; }
+.hero { position: relative; height: 500px; overflow: hidden; }
+.hero .vinyl { width: 600px; left: calc(50% - 300px); top: 262px; pointer-events: auto; cursor: pointer; }
+.hero-title { font-family: var(--f-display); font-size: clamp(108px, 32vw, 138px); line-height: .86; position: relative; padding-top: 10px; z-index: 2; pointer-events: none; }
+.hero-title .o { color: transparent; -webkit-text-stroke: 2px var(--paper); }
+.hero-sub { position: relative; z-index: 2; margin-top: 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; pointer-events: none; }
+.hero-sub .outline { font-family: var(--f-caps); font-size: 30px; line-height: 1; }
+.np { pointer-events: auto; display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 6px 10px; border-radius: 999px; background: rgba(11,11,13,.78); backdrop-filter: blur(6px); font-family: var(--f-caps); font-size: 17px; letter-spacing: .1em; color: var(--gold); border: 1px solid rgba(255,216,77,.35); }
+.np .ic { width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; }
+.np b { color: var(--paper); font-weight: 400; }
+.arm { position: absolute; z-index: 3; top: 34px; left: calc(100% - 34px); width: 0; height: 0; transform: rotate(-8deg); transform-origin: 0 0; transition: transform 1.1s cubic-bezier(.5,0,.2,1); pointer-events: none; }
+body.playing .arm { transform: rotate(15deg); }
+.arm .base { position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #d9d9de 0 30%, #8d8d95 32% 60%, #3b3b42 62%); box-shadow: 0 6px 14px rgba(0,0,0,.5); }
+.arm .rod { position: absolute; left: -3px; top: 0; width: 6px; height: 262px; border-radius: 3px; background: linear-gradient(90deg, #f2f2f5, #9a9aa3); box-shadow: 2px 4px 8px rgba(0,0,0,.4); }
+.arm .head { position: absolute; left: -10px; top: 250px; width: 20px; height: 34px; border-radius: 4px; background: linear-gradient(#2b2b31, #0f0f12); border: 1px solid #55555e; }
+.hint { position: absolute; z-index: 3; right: max(20px, env(safe-area-inset-right, 0px)); bottom: 18px; font-family: var(--f-caps); letter-spacing: .14em; font-size: 15px; opacity: .8; pointer-events: none; }
+
+/* ticker */
+.ticker { background: var(--ink); color: var(--paper); transform: rotate(-2deg); margin: 6px -12px 4px; overflow: hidden; border-block: 2px solid var(--gold); }
+.ticker div { display: flex; width: max-content; gap: 26px; padding: 10px 0 7px; animation: marquee 22s linear infinite; font-family: var(--f-caps); font-size: 24px; letter-spacing: .06em; white-space: nowrap; }
+.ticker span:nth-child(even) { color: transparent; -webkit-text-stroke: 1px var(--gold); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* cards */
+.card { position: relative; display: block; border-radius: 20px; overflow: hidden; background: rgba(0,0,0,.28); transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,0,0,.3); }
+.card:active { transform: scale(.98); }
+.card .media { position: relative; overflow: hidden; }
+.card img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.card:hover img { transform: scale(1.06); }
+.card .side { position: absolute; top: 12px; left: 12px; font-family: var(--f-caps); font-size: 16px; letter-spacing: .14em; padding: 6px 10px 3px; border-radius: 6px; background: var(--ink); }
+.card .bignum { position: absolute; right: 10px; bottom: -14px; font-family: var(--f-display); font-size: 96px; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.85); }
+.card .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; }
+.card h3 { margin: 4px 0 0; font-family: var(--f-caps); font-weight: 400; font-size: 40px; line-height: .92; }
+.go { font-family: var(--f-caps); font-size: 20px; letter-spacing: .12em; color: var(--gold); margin-top: 6px; display: inline-flex; gap: 8px; }
+.go::after { content: "→"; transition: transform .25s; }
+.card:hover .go::after { transform: translateX(6px); }
+.btn { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 14px 22px 11px; border-radius: 999px; border: 2px solid var(--paper); font-family: var(--f-caps); font-size: 22px; letter-spacing: .12em; transition: background .2s, color .2s, transform .15s; }
+.btn:hover { background: var(--paper); color: var(--blue); }
+.btn:active { transform: scale(.97); }
+.btn.solid { background: var(--paper); color: var(--blue); }
+.btn.cyan { background: var(--cyan); color: var(--night); border-color: var(--cyan); }
+
+/* works */
+.work { position: relative; display: grid; grid-template-columns: 96px 1fr auto; gap: 14px; align-items: center; padding: 12px 16px 12px 12px; border-radius: 18px; background: rgba(0,0,0,.26); overflow: hidden; transition: background .2s, transform .2s; }
+.work:hover { background: rgba(0,0,0,.4); transform: translateX(4px); }
+.work img, .work .ph { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--ink); box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
+.work .ph { border: 2px dashed rgba(255,255,255,.5); background: rgba(255,255,255,.06); box-shadow: none; }
+.work .side { font-family: var(--f-caps); font-size: 15px; letter-spacing: .16em; color: var(--gold); }
+.work h3 { margin: 2px 0; font-family: var(--f-caps); font-weight: 400; font-size: 28px; line-height: .92; }
+.work p { margin: 0; font-size: 13px; opacity: .8; }
+.work .arrow { font-family: var(--f-caps); font-size: 30px; color: var(--gold); transition: transform .2s; }
+.work:hover .arrow { transform: translateX(4px); }
+.work .ghost { position: absolute; right: -6px; top: -18px; font-family: var(--f-display); font-size: 110px; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.14); pointer-events: none; }
+.work.soon { opacity: .5; }
+.work > div { min-width: 0; position: relative; }
+
+/* project hero */
+.phero { position: relative; height: 580px; overflow: hidden; }
+.phero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: kenburns 18s ease-in-out infinite alternate; }
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.12) translateY(-10px); } }
+.phero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.25) 0, transparent 22%, transparent 42%, var(--view-bg) 97%); pointer-events: none; }
+.phero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; touch-action: manipulation; cursor: pointer; }
+.phero .txt { position: absolute; left: 0; right: 0; bottom: 20px; z-index: 2; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.phero h1 { margin: 0; font-family: var(--f-caps); font-weight: 400; font-size: clamp(56px, 16vw, 70px); line-height: .88; text-wrap: balance; text-shadow: 0 4px 24px rgba(0,0,0,.35); }
+.phero h1.display { font-family: var(--f-display); font-size: clamp(64px, 19vw, 82px); line-height: .95; }
+.phero .outline { font-family: var(--f-caps); font-size: 40px; line-height: 1; }
+.p02 .phero .outline { -webkit-text-stroke-color: var(--cyan); }
+.touch-hint { position: absolute; z-index: 2; top: calc(18px + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-caps); font-size: 16px; letter-spacing: .1em; background: rgba(5,11,31,.7); backdrop-filter: blur(6px); padding: 8px 12px 5px; border-radius: 999px; pointer-events: none; color: var(--cyan); }
+.touch-hint i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--cyan); animation: ping 1.6s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
+.back-wrap { position: fixed; top: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto; z-index: 30; pointer-events: none; }
+.back { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); width: 44px; height: 44px; border-radius: 50%; background: rgba(11,11,13,.72); display: grid; place-items: center; backdrop-filter: blur(6px); pointer-events: auto; transition: transform .15s; }
+.back:active { transform: scale(.9); }
+
+/* meta, stats */
+.meta { display: grid; gap: 14px; margin: 0; }
+.meta > div { display: grid; grid-template-columns: 70px 1fr; gap: 12px; align-items: baseline; border-bottom: 1px solid rgba(255,255,255,.16); padding-bottom: 10px; }
+.meta dt { font-family: var(--f-caps); font-size: 18px; opacity: .65; letter-spacing: .06em; }
+.meta dd { margin: 0; font-weight: 600; font-size: 17px; min-width: 0; }
+.meta .todo { color: var(--gold); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat { position: relative; background: rgba(0,0,0,.28); border-radius: 14px; padding: 12px 14px; overflow: hidden; }
+.stat b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { font-family: var(--f-caps); font-size: 17px; opacity: .85; }
+.meter { position: absolute; right: 10px; top: 12px; bottom: 12px; width: 6px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
+.meter::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to top, transparent 0 3px, rgba(0,0,0,.55) 3px 4px), linear-gradient(to top, var(--led-g) 0 60%, var(--gold) 60% 85%, #FF4B4B 85%); transform-origin: bottom; animation: level 1.1s ease-in-out infinite alternate; }
+.stat:nth-child(2) .meter::before { animation-duration: .8s; animation-delay: -.4s; }
+.stat:nth-child(3) .meter::before { animation-duration: 1.4s; animation-delay: -.9s; }
+@keyframes level { 0% { transform: scaleY(.3); } 40% { transform: scaleY(.75); } 70% { transform: scaleY(.55); } 100% { transform: scaleY(.95); } }
+
+.bullets { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: b; }
+.bullets li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; font-weight: 500; }
+.bullets li::before { counter-increment: b; content: counter(b, decimal-leading-zero); font-family: var(--f-caps); font-size: 20px; color: var(--gold); line-height: 1.4; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--f-caps); font-size: 20px; letter-spacing: .04em; line-height: 1; padding: 9px 14px 6px; border: 1.5px solid var(--paper); border-radius: 999px; transition: background .2s, color .2s, transform .2s; }
+.chip:hover { background: var(--paper); color: var(--view-bg); transform: translateY(-2px); }
+.p02 .chip { border-color: var(--cyan); color: var(--cyan); }
+.p02 .chip:hover { background: var(--cyan); color: var(--night); }
+
+/* timeline */
+.tl { list-style: none; margin: 0; padding: 0; }
+.tl li { display: grid; grid-template-columns: 18px 1fr; gap: 16px; position: relative; padding-bottom: 20px; }
+.tl li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); margin-top: 4px; box-shadow: 0 0 0 4px rgba(255,255,255,.15); }
+.tl li:last-child::before { background: var(--gold); box-shadow: 0 0 0 4px rgba(255,216,77,.3), 0 0 18px var(--gold); }
+.tl li::after { content: ""; position: absolute; left: 7px; top: 24px; bottom: 0; width: 2px; background: linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.2)); }
+.tl li:last-child::after { display: none; }
+.tl .d { font-family: var(--f-caps); font-size: 26px; line-height: 1; }
+.tl .t { font-family: var(--f-caps); font-size: 20px; opacity: .7; }
+.tl p { margin: 2px 0 0; font-size: 15px; font-weight: 500; }
+
+/* problem / solution */
+.case { border-radius: 16px; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+.case > div { padding: 14px 18px; display: grid; grid-template-columns: 26px 1fr; gap: 12px; }
+.case > div > div { min-width: 0; }
+.case svg { width: 26px; height: 26px; margin-top: 2px; }
+.case .pb { background: rgba(0,0,0,.32); }
+.case .sl { background: var(--paper); color: #1A1030; }
+.case .tag { font-family: var(--f-caps); font-size: 18px; letter-spacing: .04em; }
+.case .pb .tag { opacity: .75; }
+.case .sl .tag { color: var(--purple); }
+.case p { margin: 4px 0 0; font-size: 15px; font-weight: 500; }
+.case .sl p { font-weight: 600; }
+
+/* grids */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid2 button { position: relative; overflow: hidden; border-radius: 12px; }
+.grid2 button img { width: 100%; display: block; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.grid2 button:hover img { transform: scale(1.07); }
+.grid2 button::after { content: "＋"; position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgba(11,11,13,.7); display: grid; place-items: center; font-size: 16px; opacity: 0; transition: opacity .2s; }
+.grid2 button:hover::after, .grid2 button:focus-visible::after { opacity: 1; }
+.sq img { aspect-ratio: 1; }
+.bento { grid-template-columns: 1fr 1fr; }
+.bento button:first-child { grid-column: 1 / -1; }
+.bento button:first-child img { aspect-ratio: 830/304; }
+.wide img { aspect-ratio: 16/9; }
+.wide button { border-radius: 6px; }
+
+/* steps */
+.steps { display: grid; gap: 10px; position: relative; }
+.steps::before { content: ""; position: absolute; left: 36px; top: 20px; bottom: 20px; border-left: 2px dashed rgba(63,217,232,.5); }
+.step { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; background: rgba(0,0,0,.28); border-radius: 14px; padding: 14px 16px 12px; }
+.step .n { font-family: var(--f-display); font-size: 34px; color: var(--cyan); line-height: 1; text-align: center; background: var(--deep); border-radius: 8px; padding: 4px 0 2px; }
+.step h4 { margin: 0; font-family: var(--f-caps); font-weight: 400; font-size: 26px; line-height: 1; }
+.step p { margin: 2px 0 0; font-size: 15px; opacity: .88; }
+.step > div { min-width: 0; }
+
+/* video */
+.clip { position: relative; display: block; border-radius: 14px; overflow: hidden; margin: 0; background: #000; box-shadow: 0 12px 28px rgba(0,0,0,.3); }
+.clip video { width: 100%; aspect-ratio: 9/16; object-fit: cover; display: block; background: #000; }
+.clip .lbl { position: absolute; left: 10px; top: 10px; font-family: var(--f-caps); font-size: 17px; letter-spacing: .08em; background: rgba(0,0,0,.6); padding: 5px 9px 3px; border-radius: 6px; pointer-events: none; display: inline-flex; align-items: center; gap: 6px; }
+.clip .lbl::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #FF4B4B; animation: blink 1.4s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* about */
+.profile { position: relative; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center; gap: 4px; margin: 6px auto; width: min(100%, 320px); background: rgba(255,255,255,.06); }
+.profile img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 45% 30%; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.profile::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2px dashed rgba(255,255,255,.6); animation: spin 40s linear infinite; }
+.profile::after { content: ""; position: absolute; inset: -18px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); }
+.profile b { font-family: var(--f-caps); font-weight: 400; font-size: 40px; }
+.info { display: flex; gap: 28px; flex-wrap: wrap; margin: 0; }
+.info dt { font-family: var(--f-caps); font-size: 18px; opacity: .65; }
+.info dd { margin: 0; font-family: var(--f-caps); font-size: 26px; }
+.skill { display: grid; gap: 6px; }
+.skill-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; font-family: var(--f-caps); font-size: 20px; letter-spacing: .04em; }
+.fader { height: 8px; border-radius: 4px; background: rgba(255,255,255,.14); position: relative; }
+.fader i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: linear-gradient(90deg, var(--paper), var(--gold)); }
+.fader i::after { content: ""; position: absolute; right: -7px; top: -6px; width: 14px; height: 20px; border-radius: 3px; background: var(--ink); border: 2px solid var(--paper); }
+
+/* contact */
+.crow { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: rgba(0,0,0,.22); border-radius: 14px; padding: 14px 18px 12px; transition: background .2s; }
+.crow:hover { background: rgba(0,0,0,.34); }
+.crow dt { font-family: var(--f-caps); font-size: 18px; opacity: .7; }
+.crow dd { margin: 0; font-weight: 600; font-size: 18px; word-break: break-all; }
+.crow > div { min-width: 0; }
+.crow button { font-family: var(--f-caps); font-size: 18px; letter-spacing: .08em; color: var(--gold); padding: 8px 12px 5px; border: 1.5px solid var(--gold); border-radius: 999px; flex: none; }
+.thanks { position: relative; font-family: var(--f-display); font-size: clamp(110px, 34vw, 140px); line-height: .88; margin: 0; }
+.thanks::before { content: "THANK\A YOU"; white-space: pre; position: absolute; left: 7px; top: 7px; color: transparent; -webkit-text-stroke: 2px var(--gold); z-index: -1; }
+.contact-vinyl { width: 300px; right: -120px; top: 40px; opacity: .9; }
+
+/* tab bar */
+.tabbar { position: fixed; z-index: 40; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto; background: rgba(11,11,13,.94); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,.14); padding: 8px max(8px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-right, 0px)); }
+.tabs { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); }
+.tabs .pill { position: absolute; top: 0; bottom: 0; left: 0; width: 25%; padding: 0 8px; transition: transform .35s cubic-bezier(.3,.8,.2,1); pointer-events: none; }
+.tabs .pill::before { content: ""; display: block; height: 100%; border-radius: 14px; background: rgba(255,255,255,.1); }
+.tab { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0 4px; opacity: .5; transition: opacity .2s; }
+.tab svg { width: 24px; height: 24px; transition: transform .25s; }
+.tab span { font-family: var(--f-caps); font-size: 17px; letter-spacing: .06em; line-height: 1; }
+.tab[aria-current="page"] { opacity: 1; }
+.tab[aria-current="page"] svg { transform: translateY(-2px); }
+.tab:active svg { transform: scale(.85); }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; z-index: 60; background: rgba(5,11,31,.96); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.lb:not([hidden]) img { animation: zoom .3s cubic-bezier(.2,.7,.2,1); }
+@keyframes zoom { from { transform: scale(.92); opacity: .3; } }
+.lb img { max-width: 100%; max-height: 72vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.lb .bar { display: flex; gap: 12px; align-items: center; }
+.lb .bar button { font-family: var(--f-caps); font-size: 22px; letter-spacing: .1em; padding: 10px 18px 7px; border: 2px solid var(--paper); border-radius: 999px; }
+.lb .count { font-family: var(--f-caps); font-size: 22px; min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* scroll reveal (only where the browser drives it natively; content is visible otherwise) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+@keyframes rise { from { opacity: .001; transform: translateY(28px) scale(.98); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ===== Calm editorial layer: neutral charcoal, one type family, plain rules instead of decoration ===== */
+:root { --bg: #151412; --fg: #ECE9E3; --mute: #8F8B84; --line: rgba(236,233,227,.14); --acc: #6E8FE8;
+  --f-display: "Inter Tight", "IBM Plex Sans Thai", sans-serif; --f-caps: "Inter Tight", "IBM Plex Sans Thai", sans-serif;
+  --f-body: "IBM Plex Sans Thai", "Inter Tight", sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --view-bg: var(--bg); --paper: #ECE9E3; --gold: #ECE9E3; --cyan: #ECE9E3; }
+body[data-view] { --view-bg: var(--bg); }
+html, body { background: #0E0D0C; color: var(--fg); }
+body { font-size: 15px; line-height: 1.65; }
+*, *::before, *::after { animation: none !important; }
+.reveal { opacity: 1 !important; transform: none !important; }
+.shell { box-shadow: none; transition: none; }
+.shell::after, .vinyl, .arm, .hint, .ticker, .eq, .flame, .clap, .meter, .ghost, .bignum, .card .side, .np, .touch-hint, #sea, .swipe, .tv, .ighero::before, .ighero::after, .phero::after, .work.soon, .grid2 button::after, .case svg, .clip .lbl::before, .tabs .pill, .profile::before, .profile::after, .fader i::after, .thanks::before { display: none !important; }
+.dots { background-image: none; }
+:focus-visible { outline: 2px solid var(--acc); }
+.section { padding-block: 26px; gap: 14px; }
+.topbar { padding-block: 20px 0; }
+.topbar b, .topbar span { font-family: var(--f-mono); font-weight: 400; font-size: 12px; letter-spacing: .06em; opacity: 1; }
+.topbar span { color: var(--mute); }
+.hero { height: auto; overflow: visible; padding-block: 44px 24px; }
+.hero-title { font-family: var(--f-display); font-weight: 600; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; padding: 0; }
+.hero-title .o { display: block; color: var(--mute); -webkit-text-stroke: 0; font-family: var(--f-body); font-weight: 400; font-size: 16px; line-height: 1.65; letter-spacing: 0; margin-top: 16px; }
+.hero-sub { margin-top: 18px; }
+.h-xl { font-family: var(--f-display); font-weight: 600; font-size: 40px; line-height: 1.05; letter-spacing: -.02em; }
+.h-sec { font-family: var(--f-display); font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -.01em; }
+.h-sec small { font-family: var(--f-mono); font-weight: 400; font-size: 11px; letter-spacing: .04em; color: var(--mute); opacity: 1; }
+.eyebrow { font-family: var(--f-mono); font-weight: 400; font-size: 11px; letter-spacing: .06em; color: var(--mute); opacity: 1; text-transform: none; }
+.outline, .p02 .phero .outline, .p05 .outline, .p06 .outline { color: var(--mute) !important; -webkit-text-stroke: 0 !important; font-family: var(--f-mono) !important; font-size: 12px !important; line-height: 1.5 !important; letter-spacing: .05em !important; }
+.note, .muted, .small { color: var(--mute); opacity: 1; }
+.card { border-radius: 0; background: none; box-shadow: none; border-top: 1px solid var(--line); padding-top: 16px; }
+.card:hover, .card:active { transform: none; box-shadow: none; }
+.card .media { border-radius: 2px; }
+.card img, .card:hover img, .grid2 button:hover img, .masonry button:hover img, .tiles button:hover img, .film button:hover img, .yt:hover img { transform: none !important; }
+.card img { aspect-ratio: 4/3; }
+.card .body { padding: 12px 0 4px; gap: 3px; }
+.card h3 { font-family: var(--f-display); font-weight: 600; font-size: 19px; line-height: 1.25; letter-spacing: -.005em; }
+.go { font-family: var(--f-mono); font-size: 12px; letter-spacing: .03em; color: var(--fg); margin-top: 8px; text-decoration: underline; text-underline-offset: 3px; }
+.btn, .btn.solid, .btn.cyan, .btn.ig { border: 1px solid var(--line); border-radius: 2px; background: none !important; color: var(--fg) !important; font-family: var(--f-mono); font-size: 13px; letter-spacing: .03em; padding: 13px 16px; justify-content: space-between; }
+.btn:hover { border-color: var(--fg); background: none; color: var(--fg); }
+.work { grid-template-columns: 72px 1fr auto; border-radius: 0; background: none !important; border-top: 1px solid var(--line); padding: 14px 0; transform: none !important; }
+.work img, .work .ph { width: 72px; height: 54px; border-radius: 2px; border: 0; box-shadow: none; }
+.work .side { font-family: var(--f-mono); font-size: 11px; letter-spacing: .04em; color: var(--mute); }
+.work h3 { font-family: var(--f-display); font-weight: 600; font-size: 16px; line-height: 1.25; margin: 2px 0; }
+.work p { color: var(--mute); opacity: 1; }
+.work .arrow { font-family: var(--f-mono); font-size: 15px; color: var(--mute); }
+.phero { height: auto; overflow: visible; }
+.phero img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; }
+.phero .txt, .ighero .txt { position: static; padding-top: 22px; gap: 8px; }
+.phero h1, .phero h1.display, .ighero h1, .grad-text { font-family: var(--f-display); font-weight: 600; font-size: 32px; line-height: 1.08; letter-spacing: -.02em; text-shadow: none; color: var(--fg); background: none; -webkit-text-fill-color: currentColor; }
+.ighero { height: auto; overflow: visible; padding-top: 28px; }
+.phone { position: relative; left: auto; top: auto; margin: 0 auto; transform: none; width: 210px; border-width: 6px; box-shadow: none; }
+.meta > div { grid-template-columns: 84px 1fr; border-bottom: 1px solid var(--line); }
+.meta dt, .info dt, .crow dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: .04em; color: var(--mute); opacity: 1; }
+.meta dd { font-weight: 500; font-size: 15px; }
+.meta .todo { color: var(--mute); font-style: italic; }
+.stat { background: none; border: 1px solid var(--line); border-radius: 2px; }
+.stat b { font-family: var(--f-display); font-weight: 600; font-size: 30px; }
+.stat span { font-family: var(--f-mono); font-size: 11px; color: var(--mute); opacity: 1; }
+.bullets li { font-weight: 400; }
+.bullets li::before { font-family: var(--f-mono); font-size: 12px; color: var(--mute); line-height: 1.9; }
+.chips { gap: 6px; }
+.chip, .p02 .chip, .p03 .chip, .p04 .chip, .p05 .chip, .p06 .chip { font-family: var(--f-mono); font-size: 11px; letter-spacing: .03em; line-height: 1.2; padding: 5px 8px; border: 1px solid var(--line); border-radius: 2px; color: var(--fg); background: none; }
+.chip:hover, .p02 .chip:hover, .p03 .chip:hover, .p04 .chip:hover, .p05 .chip:hover, .p06 .chip:hover { background: none; color: var(--fg); transform: none; }
+.tl li::before { width: 9px; height: 9px; margin-top: 8px; background: var(--fg); box-shadow: none; }
+.tl li:last-child::before { background: var(--fg); box-shadow: none; }
+.tl li::after { left: 4px; top: 20px; background: var(--line); }
+.tl .d { font-family: var(--f-display); font-weight: 600; font-size: 16px; line-height: 1.3; }
+.tl .t { font-family: var(--f-mono); font-size: 11px; color: var(--mute); opacity: 1; }
+.tl p { font-weight: 400; font-size: 14px; }
+.case { border: 1px solid var(--line); border-radius: 2px; box-shadow: none; }
+.case > div { grid-template-columns: 1fr; }
+.case .pb { background: none; }
+.case .sl { background: rgba(236,233,227,.05); color: var(--fg); }
+.case .tag, .case .pb .tag, .case .sl .tag { font-family: var(--f-mono); font-size: 11px; letter-spacing: .04em; color: var(--mute); opacity: 1; }
+.case p, .case .sl p { font-weight: 400; }
+.steps::before { display: none; }
+.step { background: none; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 0; grid-template-columns: 36px 1fr; }
+.step .n { font-family: var(--f-mono) !important; font-size: 12px !important; color: var(--mute) !important; background: none !important; text-align: left; padding: 0 !important; }
+.step h4 { font-family: var(--f-display); font-weight: 600; font-size: 16px; }
+.step p { color: var(--mute); opacity: 1; font-size: 14px; }
+.grid2 button, .masonry button, .clip, .yt, .board, .wide button { border-radius: 2px; box-shadow: none; }
+.film { background: none; padding: 0; gap: 8px; }
+.film .tc, .clip .lbl { font-family: var(--f-mono); font-size: 10px; letter-spacing: .04em; background: rgba(0,0,0,.6); }
+.ep-n { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; background: none; color: var(--mute); padding: 0; }
+.tcode { font-family: var(--f-mono); font-size: 11px; letter-spacing: .03em; color: var(--mute); opacity: 1; }
+.yt .play span { background: rgba(0,0,0,.65); border-radius: 50%; width: 56px; height: 56px; box-shadow: none; }
+.yt-meta span { font-family: var(--f-mono); font-size: 11px; }
+.peep button, .peep button.wide { border-radius: 2px; box-shadow: none; aspect-ratio: auto; transform: none !important; }
+.peep img { aspect-ratio: 3/4; }
+.peep button.wide img { aspect-ratio: 3/2; }
+.masonry button { border-radius: 2px; }
+.profile { border-radius: 2px; width: 100%; aspect-ratio: 4/5; margin: 0; background: none; }
+.profile img { border-radius: 2px; box-shadow: none; }
+.info dd { font-family: var(--f-display); font-weight: 600; font-size: 17px; }
+.skill-row { font-family: var(--f-mono); font-size: 12px; letter-spacing: .03em; }
+.skill-row span:last-child { color: var(--mute); }
+.fader { height: 3px; background: var(--line); }
+.fader i { background: var(--fg); }
+.thanks { font-family: var(--f-display); font-weight: 600; font-size: 44px; line-height: 1.05; letter-spacing: -.02em; }
+.crow, .crow:hover { background: none; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 0; }
+.crow dd { font-weight: 500; font-size: 16px; }
+.crow button { font-family: var(--f-mono); font-size: 11px; color: var(--fg); border: 1px solid var(--line); border-radius: 2px; padding: 6px 10px; }
+.tabbar { background: rgba(21,20,18,.97); border-top: 1px solid var(--line); }
+.tab { opacity: .45; }
+.tab svg { width: 20px; height: 20px; transform: none !important; }
+.tab span { font-family: var(--f-mono); font-size: 10px; letter-spacing: .06em; }
+.tab[aria-current="page"] { opacity: 1; }
+.back { background: rgba(21,20,18,.85); }
+.lb { background: rgba(14,13,12,.97); }
+.lb img { border-radius: 2px; box-shadow: none; }
+.lb .bar button { font-family: var(--f-mono); font-size: 14px; border: 1px solid var(--line); border-radius: 2px; padding: 8px 14px; }
+.lb .count { font-family: var(--f-mono); font-size: 13px; }
+
+/* ===== Blend: original Canva identity (blue / red / purple, condensed caps, vinyl) on the calm layout ===== */
+:root { --f-display: "Archivo", "Anuphan", sans-serif; --f-caps: "Archivo", "Anuphan", sans-serif; --f-body: "Anuphan", "Archivo", sans-serif; --band: #0A47C2; --acc: #0A47C2; }
+body[data-view="p01"] { --band: #5A1FF0; }
+body[data-view="p02"] { --band: #063A9E; }
+body[data-view="p03"] { --band: #26202E; }
+body[data-view="p04"] { --band: #5B2A63; }
+body[data-view="p05"] { --band: #B00A0A; }
+body[data-view="p06"] { --band: #2E4A34; }
+body { font-size: 15.5px; }
+.h-xl, .h-sec, .card h3, .work h3, .phero h1, .phero h1.display, .ighero h1, .grad-text, .thanks, .stat b, .tl .d, .step h4, .info dd { font-family: var(--f-display); font-stretch: 62.5%; font-weight: 800; text-transform: uppercase; letter-spacing: 0; }
+.h-xl { font-size: 60px; line-height: .92; }
+.h-sec { font-size: 28px; line-height: 1; }
+.card h3 { font-size: 30px; line-height: .95; }
+.work h3 { font-size: 22px; line-height: 1; }
+.phero h1, .phero h1.display, .ighero h1, .grad-text { font-size: 52px; line-height: .92; }
+.stat b { font-size: 40px; }
+.tl .d, .step h4 { font-size: 20px; }
+.info dd { font-size: 22px; }
+.thanks { font-size: 96px; line-height: .88; }
+.hero { background: #0A47C2; color: #fff; margin-top: 18px; padding: 44px 20px 40px; position: relative; overflow: hidden; }
+.hero-title { position: relative; z-index: 1; font-family: "Anuphan", var(--f-display); font-weight: 700; font-size: 46px; line-height: 1.05; letter-spacing: -.01em; }
+.hero-title .o { color: rgba(255,255,255,.82); max-width: 18em; }
+.hero .outline { color: rgba(255,255,255,.72) !important; position: relative; z-index: 1; }
+.hero .vinyl { display: block !important; width: 300px; left: auto; right: -130px; top: auto; bottom: -175px; pointer-events: none; box-shadow: none; }
+.hero .vinyl svg { display: none; }
+.phero .txt { background: var(--band); padding: 22px 20px 24px; }
+.ighero { background: var(--band); padding-bottom: 6px; }
+.phero .eyebrow, .ighero .eyebrow, .phero .outline, .ighero .outline { color: rgba(255,255,255,.78) !important; }
+.phero h1, .phero h1.display, .ighero h1, .grad-text { color: #fff; }
+.h-sec::before { content: ""; width: 10px; height: 10px; background: var(--band); flex: none; align-self: center; }
+.card .media { border-bottom: 4px solid #0A47C2; }
+.card[href="#p01"] .media { border-color: #5A1FF0; }
+.card[href="#p02"] .media { border-color: #063A9E; }
+.card[href="#p03"] .media { border-color: #6B5A80; }
+.card[href="#p04"] .media { border-color: #5B2A63; }
+.card[href="#p05"] .media { border-color: #B00A0A; }
+.card[href="#p06"] .media { border-color: #2E4A34; }
+.tab[aria-current="page"] svg { stroke: #6E8FE8; }
+.tab[aria-current="page"] span { color: #9DB4F2; }
+body[data-view="contact"] .view[data-view="contact"] > .section:first-child { background: #B00A0A; margin-top: 18px; padding-top: 40px !important; }
+body[data-view="contact"] .view[data-view="contact"] > .section:first-child .eyebrow { color: rgba(255,255,255,.8); }
+.contact-vinyl { display: block !important; width: 260px; right: -110px; top: 30px; opacity: 1; box-shadow: none; }
+</style>
+
+<div class="shell" id="app">
+
+  <!-- HOME -->
+  <section class="view" data-view="home" aria-label="Home">
+    <div class="topbar pad"><b>Portfolio</b><span>2026</span></div>
+    <div class="hero pad dots">
+      <button class="vinyl deck" id="deck" aria-label="เล่น/หยุดแผ่นเสียง">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="lp" d="M50,50 m-12.2,0 a12.2,12.2 0 1,1 24.4,0 a12.2,12.2 0 1,1 -24.4,0"/></defs><text font-family="Bebas Neue, sans-serif" font-size="3.3" fill="#fff" letter-spacing=".55"><textPath href="#lp">THRIT · PORTFOLIO · SIDE A · SIDE B · 2026 ·</textPath></text></svg>
+      </button>
+      <div class="arm" aria-hidden="true"><div class="rod"></div><div class="head"></div><div class="base"></div></div>
+      <div class="hero-title">ธฤต ผดุ้งกูล<span class="o">นักศึกษา Communication Design มหาวิทยาลัยกรุงเทพ ทำงานกราฟิก ตัดต่อ ถ่ายภาพ และสื่อ interactive ด้วย TouchDesigner รวมถึงดูแลระบบเสียงและไลฟ์ในงานอีเวนต์</span></div>
+      <div class="hero-sub">
+        <div class="outline">Graphic · Motion · Video · Interactive · Live production</div>
+        <button class="np" id="np" aria-label="เล่น/หยุดแผ่นเสียง"><span class="ic" id="np-ic"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="3" height="8" fill="currentColor"/><rect x="6" y="1" width="3" height="8" fill="currentColor"/></svg></span><span id="np-t">NOW PLAYING</span><b>· SIDE A</b><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+      </div>
+      <div class="hint">TAP THE RECORD</div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div><span>SOUND ENGINEERING</span><span>LIVE PRODUCTION</span><span>TOUCHDESIGNER</span><span>INTERACTIVE PROJECTION</span><span>E-SPORTS</span><span>SOUND ENGINEERING</span><span>LIVE PRODUCTION</span><span>TOUCHDESIGNER</span><span>INTERACTIVE PROJECTION</span><span>E-SPORTS</span></div></div>
+    <div class="section pad">
+      <h2 class="h-sec">Selected work <small>06 projects</small></h2>
+      <a class="card reveal" href="#p01">
+        <div class="media"><img src="img/p01-cover.jpg" alt="ทีมเสียงทำงานที่ mixer ในสตูดิโอ"><span class="side">SIDE A</span><span class="bignum">01</span></div>
+        <div class="body"><span class="eyebrow">Project 01 · CDE 322</span><h3>E-SPORTS EVENT PRODUCTION</h3><span class="small muted">ทีมเสียง ดูแลระบบเสียง Live &amp; Stage</span><span class="go">View project</span></div>
+      </a>
+      <a class="card reveal" href="#p02">
+        <div class="media"><img src="img/ember-grove.jpg" alt="เกม Ember Arena ฉากต่อสู้ในแมพป่า"><span class="side">SIDE B</span><span class="bignum">02</span></div>
+        <div class="body"><span class="eyebrow">Project 02 · TouchDesigner</span><h3>TOUCHDESIGNER SKILL</h3><span class="small muted">วาดปลาแล้วปลาว่ายบนผนังอาคาร แตะแล้วน้ำกระเพื่อม</span><span class="go">View project</span></div>
+      </a>
+      <a class="card reveal" href="#p03">
+        <div class="media"><img src="img/edit-a-005.jpg" alt="พิธีกรสองคนเปิดรายการในคลิปที่ตัดต่อ"><span class="side">SIDE C</span><span class="bignum">03</span></div>
+        <div class="body"><span class="eyebrow">Project 03 · Video Editing</span><h3>VIDEO EDITING</h3><span class="small muted">สารคดีสั้นเรื่องเทคนิคพิเศษของ Godzilla และงานตัดต่อข่าว</span><span class="go">View project</span></div>
+      </a>
+      <a class="card reveal" href="#p04">
+        <div class="media"><img src="img/td-eyes.jpg" alt="ภาพจาก render TouchDesigner ดวงตาเหนือเมือง"><span class="side">SIDE D</span><span class="bignum">04</span></div>
+        <div class="body"><span class="eyebrow">Project 04 · Instagram</span><h3>PLAYMAKER.TOE</h3><span class="small muted">ช่อง Instagram ผลงาน Interactive Art และ Visual Effect</span><span class="go">View project</span></div>
+      </a>
+      <a class="card reveal" href="#p05">
+        <div class="media"><img src="img/nightfall-1.png" alt="โปสเตอร์ Nightfall Cup 2027" style="object-position:50% 25%"><span class="side">SIDE E</span><span class="bignum">05</span></div>
+        <div class="body"><span class="eyebrow">Project 05 · Graphic Design</span><h3>GRAPHIC DESIGN</h3><span class="small muted">โปสเตอร์ งานตัวอักษร และแต่งภาพ พร้อมงานถ่ายภาพ</span><span class="go">View project</span></div>
+      </a>
+      <a class="card reveal" href="#p06">
+        <div class="media"><img src="img/mv-camera.jpg" alt="กล้องและจอมอนิเตอร์ในกองถ่าย MV" style="object-position:50% 70%"><span class="side">SIDE F</span><span class="bignum">06</span></div>
+        <div class="body"><span class="eyebrow">Project 06 · Producer</span><h3>UNOFFICIAL MV</h3><span class="small muted">โปรดิวเซอร์ MV ทีสิสของเพื่อน วาด storyboard และออกแบบฉาก</span><span class="go">View project</span></div>
+      </a>
+      <a class="btn reveal" href="#works">All works →</a>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="view" data-view="works" aria-label="Works" hidden>
+    <div class="section pad" style="padding-top:28px;overflow:hidden">
+      <div class="vinyl slow" aria-hidden="true" style="width:320px;right:-110px;top:-140px"></div>
+      <h1 class="h-xl" style="margin:0;position:relative">SELECTED<br>WORKS</h1>
+      <p class="muted" style="margin:0;position:relative">แตะที่งานเพื่อดูรายละเอียด</p>
+    </div>
+    <div class="stack pad">
+      <a class="work reveal" href="#p01"><span class="ghost">01</span><img src="img/p01-cover.jpg" alt=""><div><div class="side">01 · Live production</div><h3>E-SPORTS EVENT PRODUCTION</h3><p>Sound Team · MAR–MAY 2026</p></div><span class="arrow">→</span></a>
+      <a class="work reveal" href="#p02"><span class="ghost">02</span><img src="img/ember-grove.jpg" alt=""><div><div class="side">02 · Interactive</div><h3>TOUCHDESIGNER SKILL</h3><p>TouchDesigner · Interactive Projection</p></div><span class="arrow">→</span></a>
+      <a class="work reveal" href="#p03"><span class="ghost">03</span><img src="img/edit-a-005.jpg" alt="" style="object-position:22% 40%"><div><div class="side">03 · Video editing</div><h3>VIDEO EDITING</h3><p>Godzilla VFX · News · 2 Episodes</p></div><span class="arrow">→</span></a>
+      <a class="work reveal" href="#p04"><span class="ghost">04</span><img src="img/ig-t3.jpg" alt=""><div><div class="side">04 · Content</div><h3>PLAYMAKER.TOE</h3><p>Instagram · Interactive Art · Visual Effect</p></div><span class="arrow">→</span></a>
+      <a class="work reveal" href="#p05"><span class="ghost">05</span><img src="img/nightfall-2.png" alt="" style="object-position:50% 40%"><div><div class="side">05 · Graphic design</div><h3>GRAPHIC DESIGN</h3><p>Poster · Typography · Retouch · Photo</p></div><span class="arrow">→</span></a>
+      <a class="work reveal" href="#p06"><span class="ghost">06</span><img src="img/mv-thumb.jpg" alt="" style="object-position:45% 50%"><div><div class="side">06 · Producer</div><h3>UNOFFICIAL MV</h3><p>Producer · Storyboard · Set design</p></div><span class="arrow">→</span></a>
+      <div class="work soon reveal" aria-disabled="true"><span class="ghost">07</span><div class="ph"></div><div><div class="side">BONUS TRACK</div><h3>COMING SOON</h3><p>งานถัดไป</p></div><span></span></div>
+    </div>
+  </section>
+
+  <!-- PROJECT 01 -->
+  <section class="view p01" data-view="p01" aria-label="Project 01" hidden>
+    <div class="phero">
+      <img src="img/p01-cover.jpg" alt="ทีมเสียงที่ mixer ระหว่างเตรียมไลฟ์">
+      <div class="txt pad"><span class="eyebrow"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Project 01 · CDE 322 · 2026</span><h1>E-SPORTS EVENT PRODUCTION</h1><div class="outline">SOUND TEAM</div></div>
+    </div>
+    <div class="section pad">
+      <dl class="meta">
+        <div><dt>ROLE</dt><dd>ทีมเสียง ดูแลระบบเสียง Live &amp; Stage</dd></div>
+        <div><dt>EVENT</dt><dd>Buriram United × Dreamscape E-sports</dd></div>
+        <div><dt>PERIOD</dt><dd>24 MAR – 14 MAY 2026</dd></div>
+      </dl>
+      <div class="stats" id="stats"><div class="stat"><b data-n="8">8</b><span>WEEKS</span><i class="meter"></i></div><div class="stat"><b data-n="4">4</b><span>LIVE DAYS</span><i class="meter"></i></div><div class="stat"><b data-n="1">1</b><span>GRAND FINAL</span><i class="meter"></i></div></div>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">My role</h2>
+      <ul class="bullets">
+        <li>วางระบบและต่อสายจาก Mixer ไปหูฟังแคสเตอร์ ไมค์ Talkback และคอม vMix</li>
+        <li>แก้ปัญหาเสียงแตกและสัญญาณแทรกในไลฟ์ ด้วยการเปลี่ยน Audio Interface</li>
+        <li>ดูแล Main Mixer วัน Grand Final: เสียง MC, Caster และ loop สัญญาณระหว่าง Studio 2–3</li>
+        <li>เปิดเพลงตาม Sequence ด้วย Soundplant</li>
+        <li>ไลน์สายไฟ ติดตั้ง และเก็บอุปกรณ์ตลอดงาน</li>
+      </ul>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Tools &amp; gear</h2>
+      <div class="chips"><span class="chip">DIGITAL MIXER</span><span class="chip">VMIX</span><span class="chip">AUDIO INTERFACE</span><span class="chip">SOUNDPLANT</span><span class="chip">TALKBACK MIC</span><span class="chip">PA SPEAKER</span><span class="chip">LAN AUDIO LINK</span><span class="chip">CASTER HEADSET</span></div>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Timeline</h2>
+      <ol class="tl">
+        <li><div><div class="d">24 MAR</div><div class="t">KICK-OFF</div><p>พบทีมงานบุรีรัมย์และสตาฟ รู้จักหน้าที่ของแต่ละฝ่าย</p></div></li>
+        <li><div><div class="d">2–24 APR</div><div class="t">PLANNING</div><p>ประชุมฝ่ายเสียง ลิสต์มิกเซอร์ ไมค์ PA สาย และเพลง</p></div></li>
+        <li><div><div class="d">30 APR – 2 MAY</div><div class="t">SETUP &amp; TEST</div><p>ต่อระบบ Mixer–vMix–Talkback และซ้อมรันโชว์</p></div></li>
+        <li><div><div class="d">4–7 MAY</div><div class="t">LIVESTREAM</div><p>ไลฟ์ 4 วัน ดูแลไมค์แคสเตอร์และระดับเสียง</p></div></li>
+        <li><div><div class="d">11–13 MAY</div><div class="t">FINAL PREP</div><p>ย้ายระบบ ไลน์สายระหว่าง 2 สตูดิโอ เตรียมเพลง</p></div></li>
+        <li><div><div class="d">14 MAY</div><div class="t">GRAND FINAL</div><p>คุมเสียง Live และ Stage เปิดเพลงตาม Sequence</p></div></li>
+      </ol>
+    </div>
+    <div class="section pad">
+      <h2 class="h-sec">Problem → Solution</h2>
+      <div class="case reveal"><div class="pb"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD84D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><div class="tag">PROBLEM · 1 MAY · SETUP</div><p>เสียงไม่ออกหูฟังแคสเตอร์ และสัญญาณไม่เข้าคอม vMix</p></div></div><div class="sl"><svg viewBox="0 0 24 24" fill="none" stroke="#5A1FF0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg><div><div class="tag">SOLUTION</div><p>ตั้งค่า Mixer ใหม่ และใส่ Audio Interface คั่นกลาง ให้ไมค์ Show Director ออก PA ได้โดยไม่เข้าไลฟ์</p></div></div></div>
+      <div class="case reveal"><div class="pb"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD84D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><div class="tag">PROBLEM · 4 MAY · LIVESTREAM DAY 1</div><p>เสียงแคสเตอร์ที่ออกไลฟ์แตกและมีสัญญาณแทรก</p></div></div><div class="sl"><svg viewBox="0 0 24 24" fill="none" stroke="#5A1FF0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg><div><div class="tag">SOLUTION</div><p>เปลี่ยนเป็น Audio Interface ส่วนตัว ส่งเสียงเข้า vMix และ loop กลับเข้า Mixer จนเสียงไลฟ์สะอาดถึงวันสุดท้าย</p></div></div></div>
+      <div class="case reveal"><div class="pb"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD84D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><div class="tag">PROBLEM · 11 MAY · GRAND FINAL PREP</div><p>ห้องสตูดิโอมีไฟรั่ว ต่ออุปกรณ์ไม่ได้</p></div></div><div class="sl"><svg viewBox="0 0 24 24" fill="none" stroke="#5A1FF0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg><div><div class="tag">SOLUTION</div><p>ใส่ถุงมือกันไฟดูด รอระบบไฟเสถียร แล้วไลน์สาย LAN เชื่อม Mixer ระหว่าง Studio 2–3</p></div></div></div>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Behind the scenes <small>TAP TO VIEW</small></h2>
+      <div class="grid2 sq bento" data-gallery="bts">
+        <button data-src="img/group.jpg"><img src="img/group.jpg" alt="ทีมงานถ่ายรูปรวม"></button>
+        <button data-src="img/op.jpg"><img src="img/op.jpg" alt="ควบคุม mixer"></button>
+        <button data-src="img/cables.jpg"><img src="img/cables.jpg" alt="สายสัญญาณและ audio interface"></button>
+        <button data-src="img/monitor.jpg"><img src="img/monitor.jpg" alt="ดูจอระหว่างไลฟ์"></button>
+        <button data-src="img/control.jpg"><img src="img/control.jpg" alt="ห้องควบคุมวัน Grand Final"></button>
+      </div>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">KPI Report <small>16 PAGES</small></h2>
+      <p class="note">แตะเพื่อเปิดดูรายงานทีละหน้า ปัดซ้าย-ขวาเพื่อเปลี่ยนหน้า</p>
+      <div class="grid2 wide" data-gallery="kpi" id="kpi"></div>
+    </div>
+    <div class="section pad">
+      <a class="btn solid" href="#p02">Next project: TouchDesigner skill →</a>
+    </div>
+  </section>
+
+  <!-- PROJECT 02 -->
+  <section class="view p02" data-view="p02" aria-label="Project 02" hidden>
+    <div class="phero">
+      <img src="img/ember-grove.jpg" alt="เกม Ember Arena ฉากต่อสู้ในแมพป่า" style="object-position:50% 50%">
+      <canvas id="sea" aria-label="แตะเพื่อสร้างระลอกน้ำ ปลาจะว่ายหนี"></canvas>
+      <div class="touch-hint"><i></i>TAP THE WATER</div>
+      <div class="txt pad"><span class="eyebrow">Project 02 · TouchDesigner</span><h1 class="display">TOUCHDESIGNER SKILL</h1><div class="outline">INTERACTIVE PROJECTION</div></div>
+    </div>
+    <div class="section pad">
+      <dl class="meta">
+        <div><dt>TOOL</dt><dd>TouchDesigner</dd></div>
+        <div><dt>TYPE</dt><dd>Interactive Projection บนผนังอาคาร</dd></div>
+        <div><dt>ROLE</dt><dd>ทำเองทั้งหมด: ออกแบบและเขียนระบบใน TouchDesigner, ทำฉากทะเลกับปลาที่ว่าย, ระบบแตะแล้วเกิดระลอกน้ำ และติดตั้งโปรเจกชันหน้างาน</dd></div>
+      </dl>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">TouchDesigner skills</h2>
+      <p style="margin:0">ใช้ TouchDesigner ทำงานภาพแบบ real-time ตั้งแต่รับ input จากคนดู สร้างภาพ ไปจนถึงส่งภาพออกโปรเจกเตอร์หน้างาน</p>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><div><h4>Interactive input</h4><p>รับการแตะและการเคลื่อนไหวของคนดู ด้วยกล้องวัดความลึกและระบบตรวจจับใบหน้า/มือ แล้วแปลงเป็นเอฟเฟกต์ เช่น แตะผนังแล้วเกิดระลอกน้ำ</p></div></div>
+        <div class="step"><span class="n">02</span><div><h4>Real-time visuals</h4><p>สร้างภาพด้วย feedback loop, particle, point cloud และ GLSL shader เช่น ปลาที่ว่ายในทะเล และงาน render บนช่อง PlayMaker.TOE</p></div></div>
+        <div class="step"><span class="n">03</span><div><h4>Projection &amp; output</h4><p>ตั้งค่าส่งภาพออกโปรเจกเตอร์บนผนังอาคาร ทำภาพ VJ และ render เป็นไฟล์วิดีโอสำหรับลงโซเชียล</p></div></div>
+        <div class="step"><span class="n">04</span><div><h4>System building</h4><p>แยกงานเป็น component (.tox) นำกลับมาใช้ซ้ำ และเขียน Python ควบคุมการทำงานใน TouchDesigner</p></div></div>
+      </div>
+    </div>
+    <div class="section pad reveal">
+      <span class="eyebrow">Also built with TouchDesigner · CDE417 Project 3 · Team project</span>
+      <h2 class="h-sec">Ember Arena</h2>
+      <p style="margin:0;font-weight:500">เกมแบทเทิลรอยัลภาพพิกเซล ฉายบนตึกด้วย projection mapping คนดูสูงสุด 12 คนสแกน QR แล้วใช้มือถือเป็นจอยทันที ไม่ต้องลงแอป</p>
+      <div class="grid2" data-gallery="ember">
+        <button data-src="img/ember-grove.jpg" style="grid-column:1/-1"><img src="img/ember-grove.jpg" alt="ฉากต่อสู้ในแมพป่า ผู้เล่นได้อาวุธใหม่" style="aspect-ratio:16/9"></button>
+        <button data-src="img/ember-skydrop.jpg"><img src="img/ember-skydrop.jpg" alt="ช่วงดิ่งจากฟ้าบนแมพลาวา" style="aspect-ratio:16/9"></button>
+        <button data-src="img/ember-kill.jpg"><img src="img/ember-kill.jpg" alt="แบนเนอร์ผู้เล่นตายระหว่างต่อสู้" style="aspect-ratio:16/9"></button>
+        <button data-src="img/ember-winner.jpg"><img src="img/ember-winner.jpg" alt="ประกาศผู้ชนะท้ายรอบ" style="aspect-ratio:16/9"></button>
+        <button data-src="img/ember-recap.jpg"><img src="img/ember-recap.jpg" alt="หน้าสรุปผลแข่ง MVP และสถิติ" style="aspect-ratio:16/9"></button>
+        <button data-src="img/ember-desk.jpg"><img src="img/ember-desk.jpg" alt="หน้า Test Desk จอใหญ่กับจอมือถือคู่กัน" style="aspect-ratio:16/9"></button>
+        <button data-src="img/ember-phone.jpg"><img src="img/ember-phone.jpg" alt="หน้าจอยบนมือถือ เลือกนักสู้และสี" style="aspect-ratio:9/16;object-position:50% 0"></button>
+      </div>
+      <p class="note">ภาพจากเซิร์ฟเวอร์ทดสอบกับบอท 6 ตัว: แมพป่า แมพลาวา ช่วงดิ่งจากฟ้า ประกาศผู้ชนะ หน้าสรุปผล หน้า Test Desk และจอยบนมือถือ</p>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><div><h4>Web game → TouchDesigner</h4><p>เกมรันบนเว็บเซิร์ฟเวอร์ ส่งภาพจอใหญ่เข้า TouchDesigner เพื่อทำ projection mapping ลงตัวอาคาร</p></div></div>
+        <div class="step"><span class="n">02</span><div><h4>Game events via OSC</h4><p>เหตุการณ์ในเกม เช่น คนตาย พายุเพลิงบีบเข้า หรือมีผู้ชนะ ส่งเป็น OSC เข้า TouchDesigner เพื่อสั่งเอฟเฟกต์บนตึก</p></div></div>
+        <div class="step"><span class="n">03</span><div><h4>Phones as controllers</h4><p>คนดูสแกน QR เลือกนักสู้ สี และอาวุธ แล้วบังคับผ่านจอยบนมือถือแบบ real-time คนที่ตายแล้วกลายเป็น Sponsor ส่งของขวัญหรือคำสาปให้คนที่ยังเล่นอยู่</p></div></div>
+        <div class="step"><span class="n">04</span><div><h4>Pixel art by code</h4><p>ตัวละคร อาวุธ แมพ 3 ธีม และเอฟเฟกต์วาดด้วยโค้ดทั้งหมด ไม่ใช้ไฟล์รูปหรือไฟล์เสียงเลยสักไฟล์ เพลงและเสียงเอฟเฟกต์ก็สังเคราะห์สด</p></div></div>
+      </div>
+      <div class="chips"><span class="chip">TOUCHDESIGNER</span><span class="chip">PROJECTION MAPPING</span><span class="chip">OSC</span><span class="chip">WEBSOCKET</span><span class="chip">PIXEL ART</span><span class="chip">GAME DESIGN</span></div>
+    </div>
+    <div class="section pad reveal">
+      <span class="eyebrow">Featured work · Interactive projection</span>
+      <h2 class="h-sec">See the Sea</h2>
+      <p style="margin:0;font-weight:500">See the Sea เล่นกับคำว่า see (มองเห็น) และ sea (ทะเล) งานนี้เปลี่ยนผนังอาคารธรรมดาให้กลายเป็นทะเลที่คนดูช่วยกันสร้าง</p>
+      <p style="margin:0">ผู้ชมวาดรูปปลาของตัวเอง แล้วปลาตัวนั้นจะถูกปล่อยลงไปว่ายในทะเลที่ฉายบนผนัง ยิ่งมีคนวาดมาก ทะเลก็ยิ่งมีชีวิต เมื่อเอื้อมมือไปแตะผนังจะเกิดระลอกคลื่นตรงจุดที่แตะ คนดูจึงไม่ได้แค่มองทะเล แต่ได้เป็นส่วนหนึ่งของทะเลเดียวกัน</p>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Watch the clips</h2>
+      <div class="grid2">
+        <figure class="clip"><video id="clip1" src="video/clip1.mp4" poster="img/fish-clip1.jpg" controls playsinline preload="metadata" aria-label="Clip 1: แตะผนังแล้วเกิดระลอกน้ำ"></video><figcaption class="lbl">CLIP 1</figcaption></figure>
+        <figure class="clip"><video id="clip2" src="video/clip2.mp4" poster="img/fish-ripple.jpg" controls playsinline preload="metadata" aria-label="Clip 2: ผู้ชมเล่นกับผนังทะเล"></video><figcaption class="lbl">CLIP 2</figcaption></figure>
+      </div>
+      <p class="note">กดเล่นได้ในหน้านี้เลย</p>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">How it works</h2>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><div><h4>DRAW</h4><p>วาดและระบายสีปลาของตัวเอง</p></div></div>
+        <div class="step"><span class="n">02</span><div><h4>SEND</h4><p>ภาพวาดถูกนำเข้าระบบ TouchDesigner</p></div></div>
+        <div class="step"><span class="n">03</span><div><h4>SWIM</h4><p>ปลาออกมาว่ายในฉากทะเลบนผนัง</p></div></div>
+        <div class="step"><span class="n">04</span><div><h4>TOUCH</h4><p>แตะผนัง เกิดระลอกคลื่นน้ำตรงจุดที่แตะ</p></div></div>
+      </div>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Gallery <small>TAP TO VIEW</small></h2>
+      <div class="grid2" data-gallery="fish">
+        <button data-src="img/fish-wall.jpg" style="grid-column:1/-1"><img src="img/fish-wall.jpg" alt="ฉากทะเลบนผนังอาคาร" style="aspect-ratio:3/4"></button>
+        <button data-src="img/fish-ripple.jpg"><img src="img/fish-ripple.jpg" alt="ระลอกน้ำกลางฉาก" style="aspect-ratio:9/16"></button>
+        <button data-src="img/fish-team.jpg"><img src="img/fish-team.jpg" alt="ทีมหน้าผนัง" style="aspect-ratio:9/16"></button>
+      </div>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Tools</h2>
+      <div class="chips"><span class="chip">TOUCHDESIGNER</span><span class="chip">PROJECTION</span><span class="chip">INTERACTION DESIGN</span><span class="chip">MOTION GRAPHICS</span><span class="chip">GLSL</span><span class="chip">PARTICLES</span><span class="chip">POINT CLOUD</span><span class="chip">DEPTH CAMERA</span><span class="chip">PYTHON</span></div>
+    </div>
+    <div class="section pad">
+      <a class="btn cyan" href="#p03">Next project: Video editing →</a>
+    </div>
+  </section>
+
+  <!-- PROJECT 03 -->
+  <section class="view p03" data-view="p03" aria-label="Project 03" hidden>
+    <div class="phero">
+      <img src="img/edit-a-005-hd.jpg" alt="พิธีกรเปิดรายการในคลิปที่ตัดต่อ" style="object-position:30% 30%">
+      <div class="txt pad"><span class="eyebrow"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Project 03 · Video editing</span><h1 class="display">VIDEO EDITING</h1><div class="outline" style="-webkit-text-stroke-color:var(--gold)">GODZILLA VFX · NEWS</div></div>
+    </div>
+    <div class="section pad">
+      <dl class="meta">
+        <div><dt>TYPE</dt><dd>ตัดต่อวิดีโอ สารคดีสั้นและรายการข่าว</dd></div>
+        <div><dt>CLIPS</dt><dd>2 ตอน · รวมประมาณ 10 นาที</dd></div>
+        <div><dt>ROLE</dt><dd class="todo">ใส่หน้าที่ของคุณ เช่น ตัดต่อ ใส่ซับ ทำกราฟิก</dd></div>
+      </dl>
+    </div>
+    <div class="section pad reveal">
+      <div class="ep-head"><span class="ep-n">EP 01</span><span class="tcode">05:30 · 4K UHD · 30 FPS</span></div>
+      <h2 class="h-sec" style="font-size:36px">Godzilla: ประวัติเทคนิคพิเศษ</h2>
+      <p style="margin:0;font-weight:500">เล่าย้อนประวัติเทคนิคพิเศษของ Godzilla ตั้งแต่ชุดยางและฉากจำลองยุคแรก ไปจนถึง motion capture และ CG ในภาคล่าสุด ดำเนินเรื่องโดยพิธีกรสองคนในกรอบภาพซ้อน (PIP) พร้อมซับไทยตลอดเรื่อง</p>
+      <div class="film" data-gallery="ep1">
+        <button data-src="img/edit-a-005.jpg"><img src="img/edit-a-005.jpg" alt="พิธีกรเปิดรายการ"><span class="tc">00:05</span></button>
+        <button data-src="img/edit-a-065.jpg"><img src="img/edit-a-065.jpg" alt="ทีมงานเบื้องหลังกับชุด Godzilla"><span class="tc">01:05</span></button>
+        <button data-src="img/edit-a-085.jpg"><img src="img/edit-a-085.jpg" alt="ชุด Godzilla สร้างจากโครงไม้ไผ่"><span class="tc">01:25</span></button>
+        <button data-src="img/edit-a-225.jpg"><img src="img/edit-a-225.jpg" alt="motion capture บนฉากเขียว"><span class="tc">03:45</span></button>
+      </div>
+      <div class="swipe">← SWIPE THE FILM →</div>
+      <a class="btn" href="https://drive.google.com/file/d/1tqyr_FcWe5MXkwXMVVnXQOebJ_m8y2Fa/view?usp=drive_link" target="_blank" rel="noopener">Watch EP 01 on Google Drive ↗</a>
+    </div>
+    <div class="section pad reveal">
+      <div class="ep-head"><span class="ep-n">EP 02</span><span class="tcode">04:58 · FULL HD · 30 FPS</span></div>
+      <h2 class="h-sec" style="font-size:36px">รายการข่าว</h2>
+      <p style="margin:0;font-weight:500">ตัดต่อรายการข่าวทั่วไปความยาวประมาณ 5 นาที ในรูปแบบภาพซ้อน (PIP)</p>
+      <div class="tv" aria-hidden="true">
+        <span class="live">ON AIR</span>
+        <span class="pip">PIP</span>
+        <div class="lower"><b>NEWS</b><span>EP 02 · ข่าวทั่วไป</span></div>
+        <div class="tick"><i>VIDEO EDITING · PICTURE-IN-PICTURE · THAI SUBTITLES · 1920×1080 · 04:58 ·</i></div>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1wZY4wfkQqjNi02oIFZAdcTAsFbEAsRjf/view?usp=drive_link" target="_blank" rel="noopener">Watch EP 02 on Google Drive ↗</a>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Techniques</h2>
+      <div class="chips"><span class="chip">PICTURE-IN-PICTURE</span><span class="chip">THAI SUBTITLES</span><span class="chip">ARCHIVE FOOTAGE</span><span class="chip">4K EDIT</span><span class="chip">STORY PACING</span></div>
+    </div>
+    <div class="section pad">
+      <a class="btn solid" href="#p04" style="color:var(--film)">Next project: PlayMaker.TOE →</a>
+    </div>
+  </section>
+
+  <!-- PROJECT 04 -->
+  <section class="view p04" data-view="p04" aria-label="Project 04" hidden>
+    <div class="ighero">
+      <div class="phone"><img src="img/ig-profile.jpg" alt="หน้าโปรไฟล์ Instagram @playmakers.toe"></div>
+      <div class="txt pad"><span class="eyebrow">Project 04 · Instagram</span><h1 class="grad-text">PLAYMAKER.TOE</h1><div class="outline" style="font-family:var(--f-caps);font-size:36px;line-height:1;-webkit-text-stroke-color:#FF8FE6">INTERACTIVE ART · VISUAL EFFECT</div></div>
+    </div>
+    <div class="section pad">
+      <dl class="meta">
+        <div><dt>CHANNEL</dt><dd>@playmakers.toe · Bangkok</dd></div>
+        <div><dt>TYPE</dt><dd>ช่อง Instagram เผยแพร่งาน Interactive Art และ Visual Effect</dd></div>
+        <div><dt>ROLE</dt><dd>สร้างและดูแลช่อง ทำคอนเทนต์ภาพและวิดีโอ</dd></div>
+      </dl>
+      <div class="stats"><div class="stat"><b>15</b><span>POSTS</span></div><div class="stat"><b>25</b><span>FOLLOWERS</span></div><div class="stat"><b>3.8K</b><span>VIEWS / 30 DAYS</span></div></div>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">TouchDesigner renders</h2>
+      <figure class="clip wideclip"><video src="video/td-eyes-m.mp4" poster="img/td-eyes.jpg" controls playsinline muted loop preload="metadata" aria-label="Render: ดวงตาเหนือเมือง"></video><figcaption class="lbl">EYES OVER THE CITY · 0:22</figcaption></figure>
+      <figure class="clip wideclip"><video src="video/td-spiral-m.mp4" poster="img/td-spiral.jpg" controls playsinline muted loop preload="metadata" aria-label="Render: spiral ไซคีเดลิกกับตัวละครหัวกะโหลก"></video><figcaption class="lbl">PSYCHEDELIC SPIRAL · EXCERPT 0:30</figcaption></figure>
+      <p class="note">Render จาก TouchDesigner ที่ใช้ทำคอนเทนต์ลงช่อง (ไม่มีเสียง)</p>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Latest posts <small>TAP TO VIEW</small></h2>
+      <div class="tiles" data-gallery="ig">
+        <button data-src="img/ig-t1.jpg"><img src="img/ig-t1.jpg" alt="โพสต์ PLAYMAKER โลโก้แบบ glitch"></button>
+        <button data-src="img/ig-t2.jpg"><img src="img/ig-t2.jpg" alt="Reel ดวงตาหลายดวงเหนือฝูงชน"></button>
+        <button data-src="img/ig-t3.jpg"><img src="img/ig-t3.jpg" alt="ภาพลายหินอ่อนกับพิกเซลสี"></button>
+      </div>
+      <p class="note">ภาพจากหน้าโปรไฟล์ ตัวเลขยอดดูบนแต่ละโพสต์มาจาก Instagram</p>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Content</h2>
+      <div class="chips"><span class="chip">TOUCHDESIGNER</span><span class="chip">INTERACTIVE ART</span><span class="chip">VISUAL EFFECT</span><span class="chip">REELS</span><span class="chip">CAROUSEL POSTS</span><span class="chip">CHANNEL BRANDING</span></div>
+    </div>
+    <div class="section pad">
+      <a class="btn ig" href="https://www.instagram.com/playmakers.toe/" target="_blank" rel="noopener">Open @playmakers.toe on Instagram ↗</a>
+      <a class="btn" href="#p05">Next project: Graphic design →</a>
+    </div>
+  </section>
+
+  <!-- PROJECT 05 -->
+  <section class="view p05" data-view="p05" aria-label="Project 05" hidden>
+    <div class="phero">
+      <img src="img/nightfall-2.png" alt="โปสเตอร์ Nightfall Cup 2027" style="object-position:50% 30%">
+      <div class="txt pad"><span class="eyebrow"><span class="flame" aria-hidden="true"></span>Project 05 · Graphic design</span><h1 class="display">GRAPHIC DESIGN</h1><div class="outline">POSTER · TYPE · RETOUCH</div></div>
+    </div>
+    <div class="section pad">
+      <dl class="meta">
+        <div><dt>TYPE</dt><dd>งานกราฟิก โปสเตอร์ ตัวอักษร และแต่งภาพ (งานถ่ายภาพอยู่ด้านล่าง)</dd></div>
+        <div><dt>ROLE</dt><dd>กราฟิกดีไซเนอร์ · แต่งภาพ (Retouch) · ช่างภาพ</dd></div>
+        <div><dt>FOCUS</dt><dd>กราฟิกเป็นหลัก ใช้สายตาช่างภาพช่วยเรื่องแสง สี และโทน</dd></div>
+      </dl>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Photography <small>TAP TO VIEW</small></h2>
+      <div class="peep" data-gallery="photo">
+        <button data-src="img/photo-piano.jpg" class="wide"><img src="img/photo-piano.jpg" alt="นางแบบชุดลูกไม้นั่งข้างเปียโน มุมจากด้านบน"></button>
+        <button data-src="img/photo-veil.jpg"><img src="img/photo-veil.jpg" alt="นางแบบสวมผ้าคลุมยืนกลางห้อง" style="object-position:50% 45%"></button>
+        <button data-src="img/photo-candle.jpg"><img src="img/photo-candle.jpg" alt="นางแบบถือเทียน" style="object-position:50% 42%"></button>
+        <button data-src="img/photo-dior.jpg" class="wide"><img src="img/photo-dior.jpg" alt="นางแบบชุดสีสดถือนิตยสาร" style="object-position:50% 45%"></button>
+      </div>
+      <p class="note">ภาพทั้งหมดถ่ายด้วยเลนส์ fisheye กรอบวงกลมสะท้อนมุมมองแบบส่องผ่านเลนส์</p>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Techniques</h2>
+      <div class="chips"><span class="chip">FISHEYE LENS</span><span class="chip">HIGH ANGLE</span><span class="chip">LOW LIGHT</span><span class="chip">PORTRAIT</span><span class="chip">VINTAGE MOOD</span><span class="chip">RETOUCH</span><span class="chip">GRAPHIC DESIGN</span></div>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Selected graphic work <small>CONCEPT WORK</small></h2>
+      <p style="margin:0;font-weight:500">ผมให้ความสำคัญกับงานกราฟิกเป็นหลัก และเอาสายตาแบบช่างภาพมาช่วยเรื่องแสง สี และโทนให้ภาพมีอารมณ์ ชุดนี้คือโปสเตอร์เชิญของงานแข่งอีสปอร์ตสมมติ Nightfall Cup 2027 (Concept work ไม่ใช่งานจริง) ใช้แนวคิด "Enter the Static" คือเหมือนก้าวเข้าไปในสัญญาณรบกวนของจอตอนกลางคืน</p>
+      <div class="grid2" data-gallery="nightfall">
+        <button data-src="img/nightfall-1.png"><img src="img/nightfall-1.png" alt="โปสเตอร์ Nightfall Cup 2027 แบบที่ 1 ตัวอักษรหนาสีดำบนพื้นไล่สีแดงส้มม่วงเบลอ" style="aspect-ratio:9/16"></button>
+        <button data-src="img/nightfall-2.png"><img src="img/nightfall-2.png" alt="โปสเตอร์ Nightfall Cup 2027 แบบที่ 2 ดาวสี่แฉกโครมบนพื้นหลังม่วงนีออน" style="aspect-ratio:9/16"></button>
+      </div>
+      <p class="note">แบบที่ 1 เน้นสีร้อนไล่เฉดเบลอ ตัวอักษรหนาใหญ่ให้อ่านทันทีและมีไทม์ไลน์รอบแข่งชัดเจน แบบที่ 2 เปลี่ยนเป็นโทนม่วงเข้มมืด ใช้ดาวสี่แฉกเป็นจุดโฟกัสกลางภาพและตัวอักษรแดงเรืองแสงตัดกับพื้นหลัง</p>
+      <h2 class="h-sec" style="font-size:32px">Work flow <small>BG → FINAL</small></h2>
+      <p class="note">ขั้นแรกทำพื้นหลังและเอฟเฟกต์ก่อน แล้วค่อยวางตัวอักษร โลโก้ และข้อมูลงไปจนได้โปสเตอร์จริง</p>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><div><h4>BACKGROUND</h4><p>ทำพื้นหลังเอฟเฟกต์ความร้อนและแพลสม่า</p></div></div>
+        <div class="step"><span class="n">02</span><div><h4>LAYOUT</h4><p>วางตัวอักษร โลโก้ และรายละเอียดงาน</p></div></div>
+        <div class="step"><span class="n">03</span><div><h4>FINAL</h4><p>ปรับสีและความคมชัด แล้วส่งออกเป็นโปสเตอร์</p></div></div>
+      </div>
+      <div class="grid2" data-gallery="nightfall-flow">
+        <button data-src="img/nightfall-bg-thermal.png"><img src="img/nightfall-bg-thermal.png" alt="พื้นหลังแบบที่ 1 ตัวอักษรบิดเบือนในสีแบบ thermal" style="aspect-ratio:9/16"></button>
+        <button data-src="img/nightfall-1.png"><img src="img/nightfall-1.png" alt="โปสเตอร์แบบที่ 1 ฉบับสมบูรณ์" style="aspect-ratio:9/16"></button>
+        <button data-src="img/nightfall-bg-plasma.png"><img src="img/nightfall-bg-plasma.png" alt="พื้นหลังแบบที่ 2 พลาสม่าม่วงกับดาวโครม ตัวอักษรยังเบลอ" style="aspect-ratio:9/16"></button>
+        <button data-src="img/nightfall-2.png"><img src="img/nightfall-2.png" alt="โปสเตอร์แบบที่ 2 ฉบับสมบูรณ์" style="aspect-ratio:9/16"></button>
+      </div>
+      <p class="note">ซ้าย = พื้นหลัง · ขวา = ผลงานสุดท้าย (แถวบน = แบบที่ 1, แถวล่าง = แบบที่ 2)</p>
+      <div class="chips"><span class="chip">POSTER</span><span class="chip">TYPOGRAPHY</span><span class="chip">COLOR</span><span class="chip">EVENT BRANDING</span></div>
+      <div class="work soon" aria-disabled="true"><div class="ph"></div><div><div class="side">MORE WORK</div><h3>COMING SOON</h3><p>งานกราฟิกชิ้นถัดไป</p></div><span></span></div>
+    </div>
+    <div class="section pad">
+      <a class="btn" href="#p06">Next project: Unofficial MV →</a>
+    </div>
+  </section>
+
+  <!-- PROJECT 06 -->
+  <section class="view p06" data-view="p06" aria-label="Project 06" hidden>
+    <div class="phero">
+      <img src="img/mv-camera.jpg" alt="กล้อง Sony พร้อมจอมอนิเตอร์ถ่ายฉากทางเดินโรงเรียน" style="object-position:55% 60%">
+      <div class="txt pad"><span class="eyebrow">Project 06 · Music video</span><h1 class="display">UNOFFICIAL MV</h1><div class="outline">PRODUCER · STORYBOARD · SET</div></div>
+    </div>
+    <div class="clap" aria-hidden="true"></div>
+    <div class="section pad">
+      <dl class="meta">
+        <div><dt>ROLE</dt><dd>Producer · หาโลเคชัน · วาด Storyboard · ออกแบบฉาก · ช่วยตัดต่อ</dd></div>
+        <div><dt>PROJECT</dt><dd>MV ทีสิสของเพื่อน ถ่ายทำในโรงเรียน</dd></div>
+        <div><dt>SONGS</dt><dd>เพลงรัก – Three Man Down / สุดแต่ใจจะไขว่คว้า – LITTLE JOHN</dd></div>
+      </dl>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Watch the MV</h2>
+      <a class="yt" href="https://youtu.be/O6qZx2R2klM" target="_blank" rel="noopener"><img src="img/mv-thumb.jpg" alt="ภาพปก MV บน YouTube"><span class="play"><span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#fff"/></svg></span></span></a>
+      <div class="yt-meta"><b>Unofficial MV: เพลงรัก × สุดแต่ใจจะไขว่คว้า</b><span>YOUTUBE ↗</span></div>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Storyboard <small>14 PAGES · HAND-DRAWN</small></h2>
+      <div class="grid2" data-gallery="sb" style="grid-template-columns:1fr">
+        <button data-src="img/mv-storyboard.jpg" class="board"><img src="img/mv-storyboard.jpg" alt="หน้า storyboard ฉาก 18–19 พร้อมคำอธิบายช็อต"></button>
+        <button data-src="img/mv-storyboard-set.jpg" class="board" style="background:#1c1c1e"><img src="img/mv-storyboard-set.jpg" alt="ไฟล์ storyboard ทั้งหมด 14 หน้า"></button>
+      </div>
+      <p class="note">ร่างภาพทีละ cut ทั้งหมด 14 หน้า ทุกช่องระบุเลขฉากและ cut ขนาดภาพ มุมกล้อง การเคลื่อนกล้อง และสิ่งที่ตัวละครทำ เช่น "18/2 POV / eye level tilt down" ทีมใช้ storyboard ชุดนี้เป็นแผนตอนถ่ายจริง และใช้เป็นแนวทางเรียงช็อตตอนตัดต่อ</p>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">My process <small>SCOUT → EDIT</small></h2>
+      <div class="steps">
+        <div class="step"><span class="n" style="color:#C6E85A;background:#0B0E11">01</span><div><h4>FIND SCENES</h4><p>หาโลเคชันถ่ายทำในโรงเรียน เดินดูห้องเรียน ทางเดิน สนาม และโรงอาหาร เลือกมุม แสง และพื้นที่ให้เข้ากับเรื่องของเพลง</p></div></div>
+        <div class="step"><span class="n" style="color:#C6E85A;background:#0B0E11">02</span><div><h4>STORYBOARD</h4><p>วาดทีละ cut จากโลเคชันจริง กำหนดขนาดภาพ มุมกล้อง และการเคลื่อนกล้องของแต่ละช็อต</p></div></div>
+        <div class="step"><span class="n" style="color:#C6E85A;background:#0B0E11">03</span><div><h4>SET &amp; SHOOT</h4><p>ออกแบบและจัดฉาก วางของประกอบ ดูแลคิวถ่ายและประสานทีมในฐานะ Producer</p></div></div>
+        <div class="step"><span class="n" style="color:#C6E85A;background:#0B0E11">04</span><div><h4>EDIT SUPPORT</h4><p>ช่วยในกระบวนการตัดต่อ เทียบฟุตเทจกับ storyboard ช่วยเลือกช็อตและเรียงลำดับให้ตรงกับเรื่อง</p></div></div>
+      </div>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">On set <small>TAP TO VIEW</small></h2>
+      <div class="masonry" data-gallery="mvbts">
+        <button data-src="img/mv-bts-class1.jpg"><img src="img/mv-bts-class1.jpg" alt="ทีมงานจัดฉากห้องเรียน"></button>
+        <button data-src="img/mv-bts-direct.jpg"><img src="img/mv-bts-direct.jpg" alt="ทีมคุยบทกันหน้าอาคาร"></button>
+        <button data-src="img/mv-bts-field.jpg"><img src="img/mv-bts-field.jpg" alt="ทีมงานคุยบทกับนักแสดงที่สนาม"></button>
+        <button data-src="img/mv-bts-class2.jpg"><img src="img/mv-bts-class2.jpg" alt="ถ่ายฉากห้องเรียนกับนักแสดงประกอบ"></button>
+        <button data-src="img/mv-bts-look.jpg"><img src="img/mv-bts-look.jpg" alt="ทีมงานหน้าโรงเรียน"></button>
+        <button data-src="img/mv-camera.jpg"><img src="img/mv-camera.jpg" alt="จอมอนิเตอร์ระหว่างถ่าย"></button>
+      </div>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Techniques</h2>
+      <div class="chips"><span class="chip">PRODUCING</span><span class="chip">LOCATION SCOUTING</span><span class="chip">STORYBOARD</span><span class="chip">SHOT PLANNING</span><span class="chip">SET DESIGN</span><span class="chip">EDIT SUPPORT</span><span class="chip">PROCREATE</span></div>
+    </div>
+    <div class="section pad">
+      <a class="btn" href="#p01">Back to first project →</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" data-view="about" aria-label="About" hidden>
+    <div class="section pad" style="padding-top:28px">
+      <h1 class="h-xl" style="margin:0">ABOUT ME</h1>
+      <div class="profile"><img src="img/profile.jpg" alt="ธฤต ผดุ้งกูล ระหว่างทำงานในห้องควบคุม"></div>
+      <p style="margin:0;font-weight:500">ผมชื่อ <b style="font-weight:700">ธฤต ผดุ้งกูล</b> นักศึกษาสาขา Communication Design (CDE) มหาวิทยาลัยกรุงเทพ มีความสนใจด้าน Graphic Design, Motion Graphics, Video Editing และ Interactive Media มีทักษะในการออกแบบกราฟิก สร้างสรรค์ Motion Graphics ตัดต่อวิดีโอ และพัฒนา Interactive Visual ผ่าน TouchDesigner สำหรับงานนิทรรศการและอีเวนต์ รวมถึงมีความสามารถด้านการถ่ายภาพ การจัดเวที และดูแลระบบ Live Streaming</p>
+      <dl class="info"><div><dt>STUDENT ID</dt><dd>1660325042</dd></div><div><dt>FOCUS</dt><dd>SOUND / INTERACTIVE</dd></div></dl>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">Mixing desk <small>SKILLS</small></h2>
+      <div class="skill"><div class="skill-row"><span>LIVE SOUND MIXING</span><span>LIVE</span></div><div class="fader"><i style="width:85%"></i></div></div>
+      <div class="skill"><div class="skill-row"><span>AUDIO ROUTING · VMIX</span><span>LIVE</span></div><div class="fader"><i style="width:78%"></i></div></div>
+      <div class="skill"><div class="skill-row"><span>TOUCHDESIGNER</span><span>INTERACTIVE</span></div><div class="fader"><i style="width:70%"></i></div></div>
+      <div class="skill"><div class="skill-row"><span>STAGE SETUP &amp; CABLING</span><span>CREW</span></div><div class="fader"><i style="width:82%"></i></div></div>
+      <div class="skill"><div class="skill-row"><span>VIDEO EDITING</span><span>POST</span></div><div class="fader"><i style="width:75%"></i></div></div>
+      <p class="note">ระดับ fader เป็นค่าประมาณ ปรับให้ตรงกับตัวเองได้</p>
+      <div class="chips" style="margin-top:4px"><span class="chip">AUDIO INTERFACE</span><span class="chip">SOUNDPLANT</span><span class="chip">INTERACTIVE PROJECTION</span><span class="chip">TEAMWORK</span></div>
+    </div>
+    <div class="section pad reveal">
+      <h2 class="h-sec">AI tools <small>WORKFLOW</small></h2>
+      <div class="chips"><span class="chip">CLAUDE</span><span class="chip">CLAUDE DESIGN</span><span class="chip">CLAUDE CODE</span><span class="chip">CHATGPT</span><span class="chip">GEMINI</span></div>
+    </div>
+    <div class="section pad"><a class="btn solid" href="#contact">Contact me →</a></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="view" data-view="contact" aria-label="Contact" hidden>
+    <div class="section pad" style="padding-top:28px;overflow:hidden">
+      <div class="vinyl slow contact-vinyl" aria-hidden="true"></div>
+      <p class="thanks">THANK<br>YOU</p>
+      <p class="eyebrow" style="margin:0">ขอบคุณที่เข้ามาดูผลงาน</p>
+    </div>
+    <div class="section pad">
+      <h2 class="h-sec">Get in touch</h2>
+      <dl class="stack" style="margin:0">
+        <div class="crow"><div><dt>EMAIL</dt><dd>thamtarit2546@gmail.com</dd></div><button data-copy>Copy</button></div>
+        <div class="crow"><div><dt>INSTAGRAM</dt><dd>@thnxpdk__</dd></div><button data-copy>Copy</button></div>
+        <div class="crow"><div><dt>PHONE</dt><dd>063-231-5637</dd></div><button data-copy>Copy</button></div>
+        <div class="crow"><div><dt>FACEBOOK</dt><dd>Tarit Tham</dd></div><button data-copy>Copy</button></div>
+      </dl>
+      <a class="btn" href="#home">Back to home →</a>
+    </div>
+  </section>
+</div>
+
+<div class="back-wrap"><button class="back" id="back" aria-label="ย้อนกลับ" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+
+<nav class="tabbar" aria-label="เมนูหลัก">
+  <div class="tabs">
+    <span class="pill" id="pill"></span>
+    <a class="tab" href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>HOME</span></a>
+    <a class="tab" href="#works" data-tab="works"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg><span>WORKS</span></a>
+    <a class="tab" href="#about" data-tab="about"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>ABOUT</span></a>
+    <a class="tab" href="#contact" data-tab="contact"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>CONTACT</span></a>
+  </div>
+</nav>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ดูรูป">
+  <img id="lb-img" alt="">
+  <div class="bar"><button id="lb-prev" aria-label="รูปก่อนหน้า">←</button><span class="count" id="lb-count"></span><button id="lb-next" aria-label="รูปถัดไป">→</button></div>
+  <button class="btn" id="lb-close" style="padding:10px 26px 7px">Close</button>
+</div>
+
+<script>
+(function () {
+  var VIEWS = ['home', 'works', 'p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'about', 'contact'];
+  var TAB_OF = { home: 'home', works: 'works', p01: 'works', p02: 'works', p03: 'works', p04: 'works', p05: 'works', p06: 'works', about: 'about', contact: 'contact' };
+  var TAB_IDX = { home: 0, works: 1, about: 2, contact: 3 };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var visited = 0;
+  var body = document.body;
+  function buzz() { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} }
+
+  // KPI thumbnails
+  var kpi = document.getElementById('kpi');
+  for (var i = 1; i <= 16; i++) {
+    var n = (i < 10 ? '0' : '') + i;
+    var b = document.createElement('button');
+    b.setAttribute('data-src', 'img/kpi' + n + '.jpg');
+    b.innerHTML = '<img loading="lazy" src="img/kpi' + n + '.jpg" alt="KPI Report หน้า ' + i + '">';
+    kpi.appendChild(b);
+  }
+
+  // record deck: starts playing, tap to pause
+  body.classList.add('paused');
+  function setPlaying(on) {
+    body.classList.toggle('playing', on);
+    body.classList.toggle('paused', !on);
+    document.getElementById('np-t').textContent = on ? 'NOW PLAYING' : 'PAUSED';
+    document.getElementById('np-ic').innerHTML = on
+      ? '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="3" height="8" fill="currentColor"/><rect x="6" y="1" width="3" height="8" fill="currentColor"/></svg>'
+      : '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>';
+  }
+  setTimeout(function () { setPlaying(true); }, reduce ? 0 : 450);
+  function toggleDeck() { buzz(); setPlaying(!body.classList.contains('playing')); }
+  document.getElementById('deck').addEventListener('click', toggleDeck);
+  document.getElementById('np').addEventListener('click', toggleDeck);
+
+  // count-up stats
+  var counted = false;
+  function countUp() {
+    if (counted || reduce) return; counted = true;
+    document.querySelectorAll('#stats b').forEach(function (el) {
+      var target = +el.getAttribute('data-n'), t0 = null;
+      function f(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 900); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }
+      el.textContent = '0'; requestAnimationFrame(f);
+    });
+  }
+
+  // router
+  function show() {
+    var v = (location.hash || '#home').slice(1);
+    if (VIEWS.indexOf(v) < 0) v = 'home';
+    document.querySelectorAll('.view').forEach(function (s) { s.hidden = s.getAttribute('data-view') !== v; });
+    body.setAttribute('data-view', v);
+    var t = TAB_OF[v];
+    document.querySelectorAll('.tab').forEach(function (el) {
+      if (el.getAttribute('data-tab') === t) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+    });
+    document.getElementById('pill').style.transform = 'translateX(' + (TAB_IDX[t] * 100) + '%)';
+    document.getElementById('back').hidden = !/^p0\d$/.test(v);
+    document.querySelectorAll('video').forEach(function (vd) { if (!vd.paused) vd.pause(); });
+    if (visited++) window.scrollTo(0, 0);
+    if (v === 'p01') setTimeout(countUp, 250);
+    sea.active(v === 'p02');
+  }
+
+  // Side B sea: code-drawn fish and touch ripples
+  var sea = (function () {
+    var cv = document.getElementById('sea'), ctx = cv.getContext('2d');
+    var W = 0, H = 0, dpr = 1, fish = [], ripples = [], bubbles = [], raf = 0, on = false;
+    var COLORS = ['#FF8FB1', '#FFD84D', '#FF7A45', '#9BE15D', '#C9A7FF', '#FFFFFF', '#3FD9E8'];
+    function size() { var r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function makeFish() {
+      var dir = Math.random() < .5 ? -1 : 1;
+      return { x: Math.random() * W, y: 60 + Math.random() * (H * .55), s: 12 + Math.random() * 16, vx: dir * (.35 + Math.random() * .6), vy: 0, c: COLORS[(Math.random() * COLORS.length) | 0], ph: Math.random() * 6.28 };
+    }
+    function init() { size(); fish = []; for (var k = 0; k < 9; k++) fish.push(makeFish()); }
+    function drawFish(f) {
+      var dir = f.vx < 0 ? -1 : 1, s = f.s, wag = Math.sin(f.ph) * .35;
+      ctx.save(); ctx.translate(f.x, f.y); ctx.scale(dir, 1);
+      ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(10,20,40,.55)';
+      ctx.beginPath(); ctx.moveTo(-s * .8, 0); ctx.lineTo(-s * 1.5, -s * .5 + wag * s); ctx.lineTo(-s * 1.4, s * .5 + wag * s); ctx.closePath(); ctx.fillStyle = f.c; ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, 0, s, s * .58, 0, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-s * .1, -s * .5); ctx.quadraticCurveTo(-s * .5, -s * 1, -s * .55, -s * .45); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(s * .1, -s * .2, s * .45, s * .14, -.2, 0, 6.283); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s * .52, -s * .12, s * .17, 0, 6.283); ctx.fill();
+      ctx.fillStyle = '#0B0B0D'; ctx.beginPath(); ctx.arc(s * .57, -s * .12, s * .08, 0, 6.283); ctx.fill();
+      ctx.restore();
+    }
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      if (Math.random() < .08) bubbles.push({ x: Math.random() * W, y: H * .8, r: 1 + Math.random() * 3, v: .4 + Math.random() * .8 });
+      bubbles = bubbles.filter(function (b) { b.y -= b.v; b.x += Math.sin(b.y / 18) * .3; ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.283); ctx.stroke(); return b.y > 20; });
+      ripples = ripples.filter(function (r) {
+        r.r += 2.4; r.a -= .011;
+        for (var k = 0; k < 3; k++) { var rr = r.r - k * 18; if (rr <= 0) continue; ctx.strokeStyle = 'rgba(200,245,255,' + Math.max(0, r.a - k * .2) + ')'; ctx.lineWidth = 3 - k; ctx.beginPath(); ctx.ellipse(r.x, r.y, rr, rr * .55, 0, 0, 6.283); ctx.stroke(); }
+        return r.a > 0;
+      });
+      fish.forEach(function (f) {
+        ripples.forEach(function (r) { var dx = f.x - r.x, dy = f.y - r.y, d = Math.hypot(dx, dy); if (d < r.r + 40 && d > r.r - 40 && r.a > .5) { f.vx += (dx / (d || 1)) * .25; f.vy += (dy / (d || 1)) * .25; } });
+        f.vx = Math.max(-3, Math.min(3, f.vx)); f.vy *= .95;
+        var base = (f.vx < 0 ? -1 : 1) * .5; f.vx += (base - f.vx) * .01;
+        f.x += f.vx; f.y += f.vy + Math.sin(f.ph * .5) * .2; f.ph += .15 + Math.abs(f.vx) * .08;
+        if (f.x < -40) f.x = W + 40; if (f.x > W + 40) f.x = -40;
+        f.y = Math.max(30, Math.min(H * .7, f.y));
+        drawFish(f);
+      });
+      if (on) raf = requestAnimationFrame(frame);
+    }
+    function tap(e) {
+      var r = cv.getBoundingClientRect();
+      ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 0, a: 1 });
+      buzz();
+      if (reduce) frame();
+    }
+    cv.addEventListener('pointerdown', tap);
+    window.addEventListener('resize', function () { if (on) size(); });
+    return { active: function (yes) {
+      if (yes && !on) { on = true; init(); if (reduce) frame(); else raf = requestAnimationFrame(frame); }
+      else if (!yes && on) { on = false; cancelAnimationFrame(raf); }
+    } };
+  })();
+
+  window.addEventListener('hashchange', show);
+  document.querySelectorAll('.tab').forEach(function (t) { t.addEventListener('click', buzz); });
+  show();
+
+  document.getElementById('back').addEventListener('click', function () {
+    buzz(); if (visited > 1) history.back(); else location.hash = 'works';
+  });
+
+  // lightbox
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCount = document.getElementById('lb-count');
+  var list = [], idx = 0, lastFocus = null;
+  function render() { lbImg.src = list[idx].src; lbImg.alt = list[idx].alt; lbCount.textContent = (idx + 1) + ' / ' + list.length; lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = ''; }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-gallery] button');
+    if (!btn) return;
+    var g = btn.closest('[data-gallery]');
+    var btns = Array.prototype.slice.call(g.querySelectorAll('button'));
+    list = btns.map(function (x) { var im = x.querySelector('img'); return { src: x.getAttribute('data-src'), alt: im ? im.alt : '' }; });
+    idx = btns.indexOf(btn); lastFocus = btn; lb.hidden = false; render();
+    document.getElementById('lb-close').focus();
+  });
+  function step(d) { idx = (idx + d + list.length) % list.length; render(); }
+  function close() { lb.hidden = true; if (lastFocus) lastFocus.focus(); }
+  document.getElementById('lb-prev').addEventListener('click', function () { step(-1); });
+  document.getElementById('lb-next').addEventListener('click', function () { step(1); });
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1);
+  });
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); sx = null; });
+
+  // copy buttons
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.parentElement.querySelector('dd').textContent;
+      var done = function () { b.textContent = 'Copied ✓'; buzz(); setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+      try { navigator.clipboard.writeText(text).then(done, function () { selectText(b); }); } catch (err) { selectText(b); }
+    });
+  });
+  function selectText(b) { var r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector('dd')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+})();
+</script>
+
+</body></html>
