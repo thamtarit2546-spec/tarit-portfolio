@@ -898,6 +898,14 @@ body::before,body::after{display:none!important}
 .view[data-view=contact] dl.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
 .view .bullets,.view .meta{max-width:760px}
 }
+/* ===== HR design fixes ===== */
+.phero h1{font-size:clamp(26px,7.4vw,52px)!important;overflow-wrap:normal!important;word-break:keep-all;hyphens:none}
+.mast-art img{filter:none!important}
+.pc-body p,.view .work p,.th,.note,.view p.note{color:#c8ccd2!important;font-size:max(13.5px,1em)}
+.pc-body p{font-size:13.5px}
+.meta dt,.eyebrow,.pc-meta,.work .side{font-size:11.5px!important;color:#ff6b5a!important;letter-spacing:.1em}
+.shell{padding-bottom:130px}
+.phero .eyebrow,.quote .eyebrow{color:#fff!important;opacity:.9}
 /* ===== phone turned sideways (landscape, short screen) ===== */
 @media (orientation:landscape) and (max-height:540px){
 .shell,.back-wrap{max-width:100%}
@@ -922,7 +930,7 @@ body::before,body::after{display:none!important}
 .phero>img,.phero>canvas,.phero>.touch-hint,.phero>.tabn{grid-area:1/1!important}
 .phero>img{width:100%;aspect-ratio:4/3!important;max-height:calc(100vh - 80px);max-width:none!important;justify-self:stretch!important;object-fit:cover}
 .phero>.txt{grid-area:1/2!important;align-self:center}
-.phero h1{font-size:clamp(26px,9vh,44px)!important}
+.phero h1{font-size:clamp(20px,min(9vh,4.4vw),44px)!important}
 /* content: use the width */
 .cards:not(.view[data-view=home] .cards){grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid2,.peep,.ig-row,.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -977,12 +985,12 @@ body::before,body::after{display:none!important}
         <div class="wave"><svg viewBox="0 0 320 64" preserveAspectRatio="none"><g fill="#e6ff00"><rect x="4" y="28" width="4" height="8"/><rect x="12" y="22" width="4" height="20"/><rect x="20" y="14" width="4" height="36"/><rect x="28" y="24" width="4" height="16"/><rect x="36" y="8" width="4" height="48"/><rect x="44" y="18" width="4" height="28"/><rect x="52" y="26" width="4" height="12"/><rect x="60" y="12" width="4" height="40"/><rect x="68" y="20" width="4" height="24"/><rect x="76" y="4" width="4" height="56"/><rect x="84" y="16" width="4" height="32"/><rect x="92" y="26" width="4" height="12"/><rect x="100" y="20" width="4" height="24"/><rect x="108" y="10" width="4" height="44"/><rect x="116" y="24" width="4" height="16"/><rect x="124" y="28" width="4" height="8"/><rect x="132" y="18" width="4" height="28"/><rect x="140" y="6" width="4" height="52"/><rect x="148" y="14" width="4" height="36"/><rect x="156" y="24" width="4" height="16"/><rect x="164" y="20" width="4" height="24"/><rect x="172" y="10" width="4" height="44"/><rect x="180" y="26" width="4" height="12"/><rect x="188" y="16" width="4" height="32"/><rect x="196" y="22" width="4" height="20"/><rect x="204" y="8" width="4" height="48"/><rect x="212" y="18" width="4" height="28"/><rect x="220" y="28" width="4" height="8"/><rect x="228" y="12" width="4" height="40"/><rect x="236" y="22" width="4" height="20"/><rect x="244" y="4" width="4" height="56"/><rect x="252" y="16" width="4" height="32"/><rect x="260" y="24" width="4" height="16"/><rect x="268" y="14" width="4" height="36"/><rect x="276" y="26" width="4" height="12"/><rect x="284" y="20" width="4" height="24"/><rect x="292" y="10" width="4" height="44"/><rect x="300" y="24" width="4" height="16"/><rect x="308" y="28" width="4" height="8"/></g></svg></div>
       </div>
     </div>
-    <div class="run" aria-label="Graphic, Motion, Video, Interactive, Live production"><div class="run-track" aria-hidden="true"><div class="outline">GRAPHIC ✦ MOTION ✦ VIDEO ✦ INTERACTIVE ✦ LIVE PRODUCTION ✦</div><div class="outline">GRAPHIC ✦ MOTION ✦ VIDEO ✦ INTERACTIVE ✦ LIVE PRODUCTION ✦</div><div class="outline">GRAPHIC ✦ MOTION ✦ VIDEO ✦ INTERACTIVE ✦ LIVE PRODUCTION ✦</div><div class="outline">GRAPHIC ✦ MOTION ✦ VIDEO ✦ INTERACTIVE ✦ LIVE PRODUCTION ✦</div></div></div>
+    <div class="run" aria-label="Graphic design, Video editing, Real-time visuals"><div class="run-track" aria-hidden="true"><div class="outline">GRAPHIC DESIGN ✦ VIDEO EDITING ✦ REAL-TIME VISUALS ✦</div><div class="outline">GRAPHIC DESIGN ✦ VIDEO EDITING ✦ REAL-TIME VISUALS ✦</div><div class="outline">GRAPHIC DESIGN ✦ VIDEO EDITING ✦ REAL-TIME VISUALS ✦</div><div class="outline">GRAPHIC DESIGN ✦ VIDEO EDITING ✦ REAL-TIME VISUALS ✦</div></div></div>
     <div class="section pad" style="border-top:0">
       <h2 class="h-sec">Selected work <small>06 projects</small></h2>
       <div class="picks" role="radiogroup" aria-label="เลือกผลงาน"><label><input type="radio" name="pick" id="w1" checked><b>01</b><span>TouchDesigner</span></label><label><input type="radio" name="pick" id="w2"><b>02</b><span>Graphic</span></label><label><input type="radio" name="pick" id="w3"><b>03</b><span>PlayMaker</span></label><label><input type="radio" name="pick" id="w4"><b>04</b><span>Editing</span></label><label><input type="radio" name="pick" id="w5"><b>05</b><span>MV</span></label><label><input type="radio" name="pick" id="w6"><b>06</b><span>E-Sports</span></label></div>
       <div class="cards">
-        <a class="pc c2 reveal" href="#p02"><div class="pc-media"><span class="tabn">01</span><img src="img/ember-grove.jpg" alt="เกม Ember Arena ฉากต่อสู้ในแมพป่า"></div><div class="pc-body"><div class="pc-meta"><span>Interactive</span><i></i><span>TouchDesigner</span></div><h3>TouchDesigner Skill</h3><p>See the Sea และ Ember Arena งานฉายบนผนังอาคารที่คนดูเล่นได้จริง</p><span class="pc-go">OPEN →</span></div></a>
+        <a class="pc c2 reveal" href="#p02"><div class="pc-media"><span class="tabn">01</span><img src="img/td-eyes.jpg" alt="งานภาพ real-time จาก TouchDesigner"></div><div class="pc-body"><div class="pc-meta"><span>Interactive</span><i></i><span>TouchDesigner</span></div><h3>TouchDesigner Skill</h3><p>See the Sea และ Ember Arena งานฉายบนผนังอาคารที่คนดูเล่นได้จริง</p><span class="pc-go">OPEN →</span></div></a>
         <a class="pc c5 reveal" href="#p05"><div class="pc-media"><span class="tabn">02</span><img src="img/nightfall-2.png" alt="โปสเตอร์ Nightfall" style="object-position:50% 40%"></div><div class="pc-body"><div class="pc-meta"><span>Graphic design</span><i></i><span>Poster</span></div><h3>Graphic Design</h3><p>โปสเตอร์ Nightfall, โปสเตอร์รับปริญญา และโปสเตอร์ PlayMaker ใน Affinity</p><span class="pc-go">OPEN →</span></div></a>
         <a class="pc c4 reveal" href="#p04"><div class="pc-media"><span class="tabn">03</span><img src="img/ig-new6.jpg" alt="Reel ใหม่จากช่อง PlayMaker.TOE: blob tracking เป็นรูปดาวในโทนแดง"></div><div class="pc-body"><div class="pc-meta"><span>Instagram</span><i></i><span>19 Posts</span></div><h3>PlayMaker.TOE</h3><p>ช่อง Instagram งาน TouchDesigner อัปเดต Reels ใหม่ถึงเดือนธันวาคม</p><span class="pc-go">OPEN →</span></div></a>
         <a class="pc c3 reveal" href="#p03"><div class="pc-media"><span class="tabn">04</span><img src="img/edit-a-005.jpg" alt="พิธีกรสองคนเปิดรายการในคลิปที่ตัดต่อ" style="object-position:25% 40%"></div><div class="pc-body"><div class="pc-meta"><span>Video editing</span><i></i><span>2 Episodes</span></div><h3>Video Editing</h3><p>สารคดีสั้นเรื่องเทคนิคพิเศษของ Godzilla และงานตัดต่อข่าว</p><span class="pc-go">OPEN →</span></div></a>
@@ -991,7 +999,7 @@ body::before,body::after{display:none!important}
       </div>
     </div>
     <div class="section pad">
-      <div class="quote reveal"><i class="blob" aria-hidden="true"></i><p>Sound, motion, <b>made to be felt.</b></p><span>— TARIT · CDE, BANGKOK UNIVERSITY</span></div>
+      <div class="quote reveal"><i class="blob" aria-hidden="true"></i><p>Designed to be seen, <b>edited to be felt.</b></p><span>— TARIT · CDE, BANGKOK UNIVERSITY</span></div>
       <a class="btn solid" href="#works">All works →</a>
       <p class="foot">GRAPHIC DESIGNER <b>■</b> VIDEO EDITOR <b>■</b> BANGKOK 2026</p>
     </div>
@@ -1007,7 +1015,7 @@ body::before,body::after{display:none!important}
       <p class="muted" style="margin:0;position:relative">แตะที่งานเพื่อดูรายละเอียด</p>
     </div>
     <div class="stack pad">
-      <a class="work reveal" href="#p02"><span class="ghost">01</span><img src="img/ember-grove.jpg" alt=""><div><div class="side">01 · Interactive</div><h3>TOUCHDESIGNER SKILL</h3><p>See the Sea และ Ember Arena งานฉายบนผนังอาคารที่คนดูเล่นได้จริง</p></div><span class="arrow">→</span></a>
+      <a class="work reveal" href="#p02"><span class="ghost">01</span><img src="img/td-eyes.jpg" alt=""><div><div class="side">01 · Interactive</div><h3>TOUCHDESIGNER SKILL</h3><p>See the Sea และ Ember Arena งานฉายบนผนังอาคารที่คนดูเล่นได้จริง</p></div><span class="arrow">→</span></a>
       <a class="work reveal" href="#p05"><span class="ghost">02</span><img src="img/nightfall-2.png" alt="" style="object-position:50% 40%"><div><div class="side">02 · Graphic design</div><h3>GRAPHIC DESIGN</h3><p>โปสเตอร์ Nightfall, โปสเตอร์รับปริญญา และโปสเตอร์ PlayMaker ใน Affinity</p></div><span class="arrow">→</span></a>
       <a class="work reveal" href="#p04"><span class="ghost">03</span><img src="img/ig-new6.jpg" alt=""><div><div class="side">03 · Content</div><h3>PLAYMAKER.TOE</h3><p>ช่อง Instagram งาน TouchDesigner อัปเดต Reels ใหม่ถึงเดือนธันวาคม</p></div><span class="arrow">→</span></a>
       <a class="work reveal" href="#p03"><span class="ghost">04</span><img src="img/edit-a-005.jpg" alt="" style="object-position:22% 40%"><div><div class="side">04 · Video editing</div><h3>VIDEO EDITING</h3><p>สารคดีสั้นเรื่องเทคนิคพิเศษของ Godzilla และงานตัดต่อข่าว</p></div><span class="arrow">→</span></a>
