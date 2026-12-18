@@ -906,6 +906,30 @@ body::before,body::after{display:none!important}
 .meta dt,.eyebrow,.pc-meta,.work .side{font-size:11.5px!important;color:#ff6b5a!important;letter-spacing:.1em}
 .shell{padding-bottom:130px}
 .phero .eyebrow,.quote .eyebrow{color:#fff!important;opacity:.9}
+/* ===== rotating home image + resume preview ===== */
+.mast-rot{position:relative;height:100%;overflow:hidden}
+.mast-art .mast-rot img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.mast-art .mast-rot img.on{opacity:1}
+.cta button.btn{cursor:zoom-in}
+.lb-note{margin:0;max-width:520px;text-align:center;font-weight:500;line-height:1.6;color:#fff}
+.lb-note a{color:#ff6b5a;font-weight:700;white-space:nowrap}
+.lb{grid-template-rows:1fr auto auto auto}
+.lb img{max-height:70vh}
+/* ===== UX review fixes ===== */
+.exp-line{margin:0 0 14px!important;padding:12px 14px;border-left:3px solid #e3261b;background:rgba(255,255,255,.05);font-weight:600}
+.exp-line span{display:block;margin-top:6px;font-weight:500;font-style:italic;color:#9fa8b8}
+.shell::before,.shell::after{display:none!important}
+.meta dt,.eyebrow,.pc-meta,.work .side,.h-sec small,.lbl{color:#9fa8b8!important}
+.phero .eyebrow,.quote .eyebrow{color:#fff!important}
+.view[class*=" p0"] .section>.h-sec::before{content:""!important;width:10px!important;min-width:10px;height:30px;padding:0}
+.pc-body p,.view .work p,.th,.note,.view p.note,.view .section p{color:#dde1e8!important;line-height:1.75}
+.ai-line{margin:0}
+.ai-icons{display:flex;gap:10px;margin-top:12px}.ai-icons img{width:28px;height:28px;object-fit:contain;opacity:.85}
+.rot-dots{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;gap:6px}
+.rot-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}
+.rot-dots i.on{background:#fff}
+.mast-rot.paused .rot-dots::after{content:"❚❚";color:#fff;font-size:9px;margin-left:4px;line-height:7px}
+.mast-rot{cursor:pointer}
 /* ===== phone turned sideways (landscape, short screen) ===== */
 @media (orientation:landscape) and (max-height:540px){
 .shell,.back-wrap{max-width:100%}
@@ -957,7 +981,15 @@ body::before,body::after{display:none!important}
       <div class="mast">
         <h1 class="px-xl">TARIT<br><span class="acid">WORKS</span></h1>
         <div class="mast-art">
-          <img src="img/fish-wall.jpg" alt="ผลงาน See the Sea ฉายบนผนังอาคาร">
+          <div class="mast-rot" id="mast-rot" title="แตะเพื่อหยุด / เล่นต่อ">
+            <img class="on" src="img/grad-poster.jpg" alt="โปสเตอร์รับปริญญา">
+            <img src="img/davinci-edit.jpg" alt="หน้าตัดต่อใน DaVinci Resolve" loading="lazy">
+            <img src="img/fish-wall.jpg" alt="ผลงาน See the Sea ฉายบนผนังอาคาร" loading="lazy">
+            <img src="img/mv-thumb.jpg" alt="Music Video" loading="lazy">
+            <img src="img/td-eyes.jpg" alt="งาน TouchDesigner ดวงตาเหนือเมือง" loading="lazy">
+            <img src="img/ember-grove.jpg" alt="เกม Ember Arena" loading="lazy">
+            <div class="rot-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
           <div class="mast-year" aria-hidden="true"><span>2026</span><i></i></div>
         </div>
       </div>
@@ -965,7 +997,7 @@ body::before,body::after{display:none!important}
       <p class="eyebrow" style="margin:0">Open to Part-Time · Hybrid work</p>
       <p class="th">ธฤต ผดุ้งกูล · นักศึกษา CDE มหาวิทยาลัยกรุงเทพ ทำงานกราฟิก ตัดต่อ ถ่ายภาพ และสื่อ interactive ด้วย TouchDesigner รวมถึงดูแลระบบเสียงและไลฟ์ในงานอีเวนต์</p>
       <div class="mrow"><span>6 Projects</span><i></i><span>2026</span><i></i><span>Bangkok</span></div>
-      <div class="cta"><a class="btn" href="https://thamtarit2546-spec.github.io/tarit-portfolio/resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a><a class="btn solid" href="#works">View works</a></div>
+      <div class="cta"><span data-gallery="resume" data-note style="display:contents"><button type="button" class="btn" data-src="img/resume-preview.jpg">Preview resume<img hidden alt="ตัวอย่างเรซูเม่ ธฤต ผดุ้งกูล"></button></span><a class="btn solid" href="#works">View works</a></div>
       <div class="poster" hidden>
         <img class="shot" src="img/fish-wall.jpg" alt="ผลงาน See the Sea ฉายบนผนังอาคาร">
         <svg viewBox="0 0 100 125" aria-hidden="true">
@@ -988,13 +1020,13 @@ body::before,body::after{display:none!important}
     <div class="run" aria-label="Graphic design, Video editing, Real-time visuals"><div class="run-track" aria-hidden="true"><div class="outline">GRAPHIC DESIGN ✦ VIDEO EDITING ✦ REAL-TIME VISUALS ✦</div><div class="outline">GRAPHIC DESIGN ✦ VIDEO EDITING ✦ REAL-TIME VISUALS ✦</div><div class="outline">GRAPHIC DESIGN ✦ VIDEO EDITING ✦ REAL-TIME VISUALS ✦</div><div class="outline">GRAPHIC DESIGN ✦ VIDEO EDITING ✦ REAL-TIME VISUALS ✦</div></div></div>
     <div class="section pad" style="border-top:0">
       <h2 class="h-sec">Selected work <small>06 projects</small></h2>
-      <div class="picks" role="radiogroup" aria-label="เลือกผลงาน"><label><input type="radio" name="pick" id="w1" checked><b>01</b><span>TouchDesigner</span></label><label><input type="radio" name="pick" id="w2"><b>02</b><span>Graphic</span></label><label><input type="radio" name="pick" id="w3"><b>03</b><span>PlayMaker</span></label><label><input type="radio" name="pick" id="w4"><b>04</b><span>Editing</span></label><label><input type="radio" name="pick" id="w5"><b>05</b><span>MV</span></label><label><input type="radio" name="pick" id="w6"><b>06</b><span>E-Sports</span></label></div>
+      <div class="picks" role="radiogroup" aria-label="เลือกผลงาน"><label><input type="radio" name="pick" id="w1" checked><b>01</b><span>Graphic</span></label><label><input type="radio" name="pick" id="w2"><b>02</b><span>Editing</span></label><label><input type="radio" name="pick" id="w3"><b>03</b><span>TouchDesigner</span></label><label><input type="radio" name="pick" id="w4"><b>04</b><span>MV</span></label><label><input type="radio" name="pick" id="w5"><b>05</b><span>PlayMaker</span></label><label><input type="radio" name="pick" id="w6"><b>06</b><span>E-Sports</span></label></div>
       <div class="cards">
-        <a class="pc c2 reveal" href="#p02"><div class="pc-media"><span class="tabn">01</span><img src="img/td-eyes.jpg" alt="งานภาพ real-time จาก TouchDesigner"></div><div class="pc-body"><div class="pc-meta"><span>Interactive</span><i></i><span>TouchDesigner</span></div><h3>TouchDesigner Skill</h3><p>See the Sea และ Ember Arena งานฉายบนผนังอาคารที่คนดูเล่นได้จริง</p><span class="pc-go">OPEN →</span></div></a>
-        <a class="pc c5 reveal" href="#p05"><div class="pc-media"><span class="tabn">02</span><img src="img/nightfall-2.png" alt="โปสเตอร์ Nightfall" style="object-position:50% 40%"></div><div class="pc-body"><div class="pc-meta"><span>Graphic design</span><i></i><span>Poster</span></div><h3>Graphic Design</h3><p>โปสเตอร์ Nightfall, โปสเตอร์รับปริญญา และโปสเตอร์ PlayMaker ใน Affinity</p><span class="pc-go">OPEN →</span></div></a>
-        <a class="pc c4 reveal" href="#p04"><div class="pc-media"><span class="tabn">03</span><img src="img/ig-new6.jpg" alt="Reel ใหม่จากช่อง PlayMaker.TOE: blob tracking เป็นรูปดาวในโทนแดง"></div><div class="pc-body"><div class="pc-meta"><span>Instagram</span><i></i><span>19 Posts</span></div><h3>PlayMaker.TOE</h3><p>ช่อง Instagram งาน TouchDesigner อัปเดต Reels ใหม่ถึงเดือนธันวาคม</p><span class="pc-go">OPEN →</span></div></a>
-        <a class="pc c3 reveal" href="#p03"><div class="pc-media"><span class="tabn">04</span><img src="img/edit-a-005.jpg" alt="พิธีกรสองคนเปิดรายการในคลิปที่ตัดต่อ" style="object-position:25% 40%"></div><div class="pc-body"><div class="pc-meta"><span>Video editing</span><i></i><span>2 Episodes</span></div><h3>Video Editing</h3><p>สารคดีสั้นเรื่องเทคนิคพิเศษของ Godzilla และงานตัดต่อข่าว</p><span class="pc-go">OPEN →</span></div></a>
-        <a class="pc c6 reveal" href="#p06"><div class="pc-media"><span class="tabn">05</span><img src="img/mv-thumb.jpg" alt="ภาพปก MV" style="object-position:45% 50%"></div><div class="pc-body"><div class="pc-meta"><span>Producer</span><i></i><span>Music video</span></div><h3>Final Project MV</h3><p>โปรดิวเซอร์ MV โครงงานจบ วาด storyboard 14 หน้า และออกแบบฉาก</p><span class="pc-go">OPEN →</span></div></a>
+        <a class="pc c5 reveal" href="#p05"><div class="pc-media"><span class="tabn">01</span><img src="img/nightfall-2.png" alt="โปสเตอร์ Nightfall" style="object-position:50% 40%"></div><div class="pc-body"><div class="pc-meta"><span>Graphic design</span><i></i><span>Poster</span></div><h3>Graphic Design</h3><p>โปสเตอร์ Nightfall, โปสเตอร์รับปริญญา และโปสเตอร์ PlayMaker ใน Affinity</p><span class="pc-go">OPEN →</span></div></a>
+        <a class="pc c3 reveal" href="#p03"><div class="pc-media"><span class="tabn">02</span><img src="img/davinci-edit.jpg" alt="หน้า Edit ใน DaVinci Resolve ตอนตัดต่อ" style="object-position:50% 60%"></div><div class="pc-body"><div class="pc-meta"><span>Video editing</span><i></i><span>2 Episodes</span></div><h3>Video Editing</h3><p>สารคดีสั้นเรื่องเทคนิคพิเศษของ Godzilla และงานตัดต่อข่าว</p><span class="pc-go">OPEN →</span></div></a>
+        <a class="pc c2 reveal" href="#p02"><div class="pc-media"><span class="tabn">03</span><img src="img/td-eyes.jpg" alt="งานภาพ real-time จาก TouchDesigner"></div><div class="pc-body"><div class="pc-meta"><span>Interactive</span><i></i><span>TouchDesigner</span></div><h3>TouchDesigner Skill</h3><p>See the Sea และ Ember Arena งานฉายบนผนังอาคารที่คนดูเล่นได้จริง</p><span class="pc-go">OPEN →</span></div></a>
+        <a class="pc c6 reveal" href="#p06"><div class="pc-media"><span class="tabn">04</span><img src="img/mv-thumb.jpg" alt="ภาพปก MV" style="object-position:45% 50%"></div><div class="pc-body"><div class="pc-meta"><span>Producer</span><i></i><span>Music video</span></div><h3>Final Project MV</h3><p>โปรดิวเซอร์ MV โครงงานจบ วาด storyboard 14 หน้า และออกแบบฉาก</p><span class="pc-go">OPEN →</span></div></a>
+        <a class="pc c4 reveal" href="#p04"><div class="pc-media"><span class="tabn">05</span><img src="img/ig-new6.jpg" alt="Reel ใหม่จากช่อง PlayMaker.TOE: blob tracking เป็นรูปดาวในโทนแดง"></div><div class="pc-body"><div class="pc-meta"><span>Instagram</span><i></i><span>19 Posts</span></div><h3>PlayMaker.TOE</h3><p>ช่อง Instagram งาน TouchDesigner อัปเดต Reels ใหม่ถึงเดือนธันวาคม</p><span class="pc-go">OPEN →</span></div></a>
         <a class="pc reveal" href="#p01"><div class="pc-media"><span class="tabn">06</span><img src="img/monitor.jpg" alt="ดูจอระหว่างไลฟ์ในห้องควบคุม"></div><div class="pc-body"><div class="pc-meta"><span>Live production</span><i></i><span>CDE 322</span></div><h3>E-Sports Event Production</h3><p>ทีมเสียง ดูแลระบบเสียง Live &amp; Stage งาน Buriram United × Dreamscape</p><span class="pc-go">OPEN →</span></div></a>
       </div>
     </div>
@@ -1015,11 +1047,11 @@ body::before,body::after{display:none!important}
       <p class="muted" style="margin:0;position:relative">แตะที่งานเพื่อดูรายละเอียด</p>
     </div>
     <div class="stack pad">
-      <a class="work reveal" href="#p02"><span class="ghost">01</span><img src="img/td-eyes.jpg" alt=""><div><div class="side">01 · Interactive</div><h3>TOUCHDESIGNER SKILL</h3><p>See the Sea และ Ember Arena งานฉายบนผนังอาคารที่คนดูเล่นได้จริง</p></div><span class="arrow">→</span></a>
-      <a class="work reveal" href="#p05"><span class="ghost">02</span><img src="img/nightfall-2.png" alt="" style="object-position:50% 40%"><div><div class="side">02 · Graphic design</div><h3>GRAPHIC DESIGN</h3><p>โปสเตอร์ Nightfall, โปสเตอร์รับปริญญา และโปสเตอร์ PlayMaker ใน Affinity</p></div><span class="arrow">→</span></a>
-      <a class="work reveal" href="#p04"><span class="ghost">03</span><img src="img/ig-new6.jpg" alt=""><div><div class="side">03 · Content</div><h3>PLAYMAKER.TOE</h3><p>ช่อง Instagram งาน TouchDesigner อัปเดต Reels ใหม่ถึงเดือนธันวาคม</p></div><span class="arrow">→</span></a>
-      <a class="work reveal" href="#p03"><span class="ghost">04</span><img src="img/edit-a-005.jpg" alt="" style="object-position:22% 40%"><div><div class="side">04 · Video editing</div><h3>VIDEO EDITING</h3><p>สารคดีสั้นเรื่องเทคนิคพิเศษของ Godzilla และงานตัดต่อข่าว</p></div><span class="arrow">→</span></a>
-      <a class="work reveal" href="#p06"><span class="ghost">05</span><img src="img/mv-thumb.jpg" alt="" style="object-position:45% 50%"><div><div class="side">05 · Producer</div><h3>FINAL PROJECT MV</h3><p>โปรดิวเซอร์ MV โครงงานจบ วาด storyboard 14 หน้า และออกแบบฉาก</p></div><span class="arrow">→</span></a>
+      <a class="work reveal" href="#p05"><span class="ghost">01</span><img src="img/nightfall-2.png" alt="" style="object-position:50% 40%"><div><div class="side">01 · Graphic design</div><h3>GRAPHIC DESIGN</h3><p>โปสเตอร์ Nightfall, โปสเตอร์รับปริญญา และโปสเตอร์ PlayMaker ใน Affinity</p></div><span class="arrow">→</span></a>
+      <a class="work reveal" href="#p03"><span class="ghost">02</span><img src="img/davinci-edit.jpg" alt="" style="object-position:50% 60%"><div><div class="side">02 · Video editing</div><h3>VIDEO EDITING</h3><p>สารคดีสั้นเรื่องเทคนิคพิเศษของ Godzilla และงานตัดต่อข่าว</p></div><span class="arrow">→</span></a>
+      <a class="work reveal" href="#p02"><span class="ghost">03</span><img src="img/td-eyes.jpg" alt=""><div><div class="side">03 · Interactive</div><h3>TOUCHDESIGNER SKILL</h3><p>See the Sea และ Ember Arena งานฉายบนผนังอาคารที่คนดูเล่นได้จริง</p></div><span class="arrow">→</span></a>
+      <a class="work reveal" href="#p06"><span class="ghost">04</span><img src="img/mv-thumb.jpg" alt="" style="object-position:45% 50%"><div><div class="side">04 · Producer</div><h3>FINAL PROJECT MV</h3><p>โปรดิวเซอร์ MV โครงงานจบ วาด storyboard 14 หน้า และออกแบบฉาก</p></div><span class="arrow">→</span></a>
+      <a class="work reveal" href="#p04"><span class="ghost">05</span><img src="img/ig-new6.jpg" alt=""><div><div class="side">05 · Content</div><h3>PLAYMAKER.TOE</h3><p>ช่อง Instagram งาน TouchDesigner อัปเดต Reels ใหม่ถึงเดือนธันวาคม</p></div><span class="arrow">→</span></a>
       <a class="work reveal" href="#p01"><span class="ghost">06</span><img src="img/monitor.jpg" alt=""><div><div class="side">06 · Live production</div><h3>E-SPORTS EVENT PRODUCTION</h3><p>ทีมเสียง ดูแลระบบเสียง Live &amp; Stage งาน Buriram United × Dreamscape</p></div><span class="arrow">→</span></a>
       <div class="work soon reveal" aria-disabled="true"><span class="ghost">07</span><div class="ph"></div><div><div class="side">BONUS TRACK</div><h3>COMING SOON</h3><p>งานถัดไป</p></div><span></span></div>
     </div>
@@ -1086,17 +1118,17 @@ body::before,body::after{display:none!important}
       <div class="grid2 wide" data-gallery="kpi" id="kpi"></div>
     </div>
     <div class="section pad">
-      <a class="btn solid" href="#p02">Back to first project →</a>
+      <a class="btn solid" href="#p05">Back to first project →</a>
     </div>
   </section>
 
   <!-- PROJECT 02 -->
-  <section class="view p02" data-view="p02" aria-label="Project 01" hidden>
-    <div class="phero"><span class="tabn">01</span>
+  <section class="view p02" data-view="p02" aria-label="Project 03" hidden>
+    <div class="phero"><span class="tabn">03</span>
       <img src="img/fish-wall.jpg" alt="ผลงาน See the Sea ฉากทะเลบนผนังอาคาร" style="object-position:50% 30%">
       <canvas id="sea" aria-label="แตะเพื่อสร้างระลอกน้ำ ปลาจะว่ายหนี"></canvas>
       <div class="touch-hint"><i></i>TAP THE WATER</div>
-      <div class="txt pad"><span class="eyebrow">Project 01 · TouchDesigner</span><h1 class="display">TOUCHDESIGNER SKILL</h1><div class="outline">INTERACTIVE PROJECTION</div></div>
+      <div class="txt pad"><span class="eyebrow">Project 03 · TouchDesigner</span><h1 class="display">TOUCHDESIGNER SKILL</h1><div class="outline">INTERACTIVE PROJECTION</div></div>
     </div>
     <div class="section pad">
       <dl class="meta">
@@ -1114,6 +1146,19 @@ body::before,body::after{display:none!important}
         <div class="step"><span class="n">03</span><div><h4>Projection &amp; output</h4><p>ตั้งค่าส่งภาพออกโปรเจกเตอร์บนผนังอาคาร ทำภาพ VJ และ render เป็นไฟล์วิดีโอสำหรับลงโซเชียล</p></div></div>
         <div class="step"><span class="n">04</span><div><h4>System building</h4><p>แยกงานเป็น component (.tox) นำกลับมาใช้ซ้ำ และเขียน Python ควบคุมการทำงานใน TouchDesigner</p></div></div>
       </div>
+    </div>
+    <div class="section pad reveal">
+      <span class="eyebrow">Work in progress · TouchDesigner screen</span>
+      <h2 class="h-sec">Iris Bloom VJ <small>WORKING SCREEN</small></h2>
+      <p style="margin:0;font-weight:500">ระบบภาพ VJ ใน TouchDesigner ที่ผมทำพร้อมแผงควบคุมของตัวเอง กดเปลี่ยนรูปทรง สี ฉากหลัง วัสดุ และซีนได้สด มีเอฟเฟกต์ Kick, Flash, Strobe ตามจังหวะ BPM และส่งภาพออกจอโปรเจกเตอร์แยกได้</p>
+      <div class="grid2" data-gallery="td-work">
+        <button data-src="img/td-work-panel.jpg" style="grid-column:1/-1"><img src="img/td-work-panel.jpg" alt="หน้าจอ TouchDesigner ตอนทำงาน Iris Bloom VJ พร้อมแผงปุ่มควบคุม" style="aspect-ratio:16/9;object-position:0 0"></button>
+        <button data-src="img/td-work-steel.jpg" style="grid-column:1/-1"><img src="img/td-work-steel.jpg" alt="หน้าจอ TouchDesigner พร้อมพารามิเตอร์ด้านขวา" style="aspect-ratio:16/9;object-position:0 0"></button>
+        <button data-src="img/td-work-gold.jpg"><img src="img/td-work-gold.jpg" alt="ผลงาน Iris Bloom โทนทอง" style="aspect-ratio:16/9"></button>
+        <button data-src="img/td-work-cosmic.jpg"><img src="img/td-work-cosmic.jpg" alt="ผลงาน Iris Bloom โทน cosmic" style="aspect-ratio:16/9"></button>
+      </div>
+      <p class="note">บน = หน้าจอตอนทำงานพร้อมแผงควบคุมและพารามิเตอร์ · ล่าง = ผลลัพธ์ซีน Golden Hour และ Cosmic Iris</p>
+      <div class="chips"><span class="chip">VJ SYSTEM</span><span class="chip">CUSTOM UI</span><span class="chip">BPM SYNC</span><span class="chip">PBR MATERIAL</span><span class="chip">LIVE OUTPUT</span></div>
     </div>
     <div class="section pad reveal">
       <span class="eyebrow">Also built with TouchDesigner · CDE417 Project 3 · Team project</span>
@@ -1182,15 +1227,15 @@ body::before,body::after{display:none!important}
       <div class="chips"><span class="chip">TOUCHDESIGNER</span><span class="chip">PROJECTION</span><span class="chip">INTERACTION DESIGN</span><span class="chip">MOTION GRAPHICS</span><span class="chip">GLSL</span><span class="chip">PARTICLES</span><span class="chip">POINT CLOUD</span><span class="chip">DEPTH CAMERA</span><span class="chip">PYTHON</span></div>
     </div>
     <div class="section pad">
-      <a class="btn cyan" href="#p05">Next project: Graphic design →</a>
+      <a class="btn cyan" href="#p06">Next project: Final Project MV →</a>
     </div>
   </section>
 
   <!-- PROJECT 03 -->
-  <section class="view p03" data-view="p03" aria-label="Project 04" hidden>
-    <div class="phero"><span class="tabn">04</span>
-      <img src="img/edit-a-005-hd.jpg" alt="พิธีกรเปิดรายการในคลิปที่ตัดต่อ" style="object-position:30% 30%">
-      <div class="txt pad"><span class="eyebrow"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Project 04 · Video editing</span><h1 class="display">VIDEO EDITING</h1><div class="outline" style="-webkit-text-stroke-color:var(--gold)">GODZILLA VFX · NEWS</div></div>
+  <section class="view p03" data-view="p03" aria-label="Project 02" hidden>
+    <div class="phero"><span class="tabn">02</span>
+      <img src="img/davinci-edit.jpg" alt="หน้า Edit ใน DaVinci Resolve ตอนตัดต่อ EP 01" style="object-position:50% 60%">
+      <div class="txt pad"><span class="eyebrow"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Project 02 · Video editing</span><h1 class="display">VIDEO EDITING</h1><div class="outline" style="-webkit-text-stroke-color:var(--gold)">GODZILLA VFX · NEWS</div></div>
     </div>
     <div class="section pad">
       <dl class="meta">
@@ -1219,15 +1264,29 @@ body::before,body::after{display:none!important}
       <a class="btn" href="https://drive.google.com/file/d/1tqyr_FcWe5MXkwXMVVnXQOebJ_m8y2Fa/view?usp=drive_link" target="_blank" rel="noopener">Watch EP 01 on Google Drive ↗</a>
     </div>
     <div class="section pad reveal">
+      <span class="eyebrow">Work in progress · DaVinci Resolve screen</span>
+      <h2 class="h-sec">On the timeline <small>EDIT PAGE</small></h2>
+      <div class="grid2" data-gallery="davinci">
+        <button data-src="img/davinci-edit.jpg" style="grid-column:1/-1"><img src="img/davinci-edit.jpg" alt="หน้า Edit ใน DaVinci Resolve ตอนตัดต่อ EP 01 Godzilla" style="aspect-ratio:1511/812"></button>
+      </div>
+      <p style="margin:0;font-weight:500">ไทม์ไลน์จริงของ EP 01 ผมทำเองทั้งหมดตั้งแต่ต้นจนจบ</p>
+      <ol class="note" style="margin:10px 0 0;padding-left:1.3em;line-height:1.7">
+        <li><b>เขียนสคริปต์</b> วางเนื้อเรื่องและลำดับการเล่า</li>
+        <li><b>ตัดต่อและคุมจังหวะ</b> เลือกช็อต วางภาพซ้อน (PIP) หลายเลเยอร์</li>
+        <li><b>ทำซับไทย</b> 153 ชิ้นตลอดคลิป</li>
+        <li><b>แก้สีและมิกซ์เสียง</b> จนส่งออกไฟล์ 4K ยาว 5:30 นาที</li>
+      </ol>
+    </div>
+    <div class="section pad reveal">
       <div class="ep-head"><span class="ep-n">EP 02</span><span class="tcode">04:58 · FULL HD · 30 FPS</span></div>
       <h2 class="h-sec" style="font-size:36px">รายการข่าว</h2>
       <p style="margin:0;font-weight:500">ตัดต่อรายการข่าวทั่วไปความยาวประมาณ 5 นาที ในรูปแบบภาพซ้อน (PIP)</p>
-      <div class="tv" aria-hidden="true">
-        <span class="live">ON AIR</span>
-        <span class="pip">PIP</span>
-        <div class="lower"><b>NEWS</b><span>EP 02 · ข่าวทั่วไป</span></div>
-        <div class="tick"><i>VIDEO EDITING · PICTURE-IN-PICTURE · THAI SUBTITLES · 1920×1080 · 04:58 ·</i></div>
+      <div class="film" data-gallery="ep2">
+        <button data-src="img/news-20.jpg"><img src="img/news-20.jpg" alt="พิธีกรสองคนเปิดข่าว พร้อมซับไทย"><span class="tc">00:20</span></button>
+        <button data-src="img/news-60.jpg"><img src="img/news-60.jpg" alt="ภาพข่าวพร้อมกรอบพิธีกรซ้อนมุมขวาล่าง (PIP)"><span class="tc">01:00</span></button>
+        <button data-src="img/news-260.jpg"><img src="img/news-260.jpg" alt="ข่าวด่วนพร้อมภาพซ้อนพิธีกร"><span class="tc">04:20</span></button>
       </div>
+      <div class="swipe">← SWIPE THE FILM →</div>
       <a class="btn" href="https://drive.google.com/file/d/1wZY4wfkQqjNi02oIFZAdcTAsFbEAsRjf/view?usp=drive_link" target="_blank" rel="noopener">Watch EP 02 on Google Drive ↗</a>
     </div>
     <div class="section pad reveal">
@@ -1235,16 +1294,16 @@ body::before,body::after{display:none!important}
       <div class="chips"><span class="chip">PICTURE-IN-PICTURE</span><span class="chip">THAI SUBTITLES</span><span class="chip">ARCHIVE FOOTAGE</span><span class="chip">4K EDIT</span><span class="chip">STORY PACING</span><span class="chip">DAVINCI RESOLVE</span></div>
     </div>
     <div class="section pad">
-      <a class="btn solid" href="#p06" style="color:var(--film)">Next project: Final Project MV →</a>
+      <a class="btn solid" href="#p02" style="color:var(--film)">Next project: TouchDesigner →</a>
     </div>
   </section>
 
   <!-- PROJECT 04 -->
-  <section class="view p04" data-view="p04" aria-label="Project 03" hidden>
+  <section class="view p04" data-view="p04" aria-label="Project 05" hidden>
     <div class="phero">
       <img src="img/ig-new6.jpg" alt="Reel Blob Track โทนแดงจากช่อง PlayMaker.TOE" style="aspect-ratio:16/10">
       <span class="tabn">03</span>
-      <div class="txt"><span class="eyebrow">Project 03 · Instagram</span><h1>PLAYMAKER.TOE</h1><div class="outline">TOUCHDESIGNER · INTERACTIVE ART · VISUAL EFFECT</div></div>
+      <div class="txt"><span class="eyebrow">Project 05 · Instagram</span><h1>PLAYMAKER.TOE</h1><div class="outline">TOUCHDESIGNER · INTERACTIVE ART · VISUAL EFFECT</div></div>
     </div>
     <div class="section pad">
       <dl class="meta">
@@ -1280,15 +1339,15 @@ body::before,body::after{display:none!important}
     </div>
     <div class="section pad">
       <a class="btn ig" href="https://www.instagram.com/playmakers.toe/" target="_blank" rel="noopener">Open @playmakers.toe ↗</a>
-      <a class="btn" href="#p03">Next project: Video editing →</a>
+      <a class="btn" href="#p01">Next project: E-Sports event →</a>
     </div>
   </section>
 
   <!-- PROJECT 05 -->
-  <section class="view p05" data-view="p05" aria-label="Project 02" hidden>
-    <div class="phero"><span class="tabn">02</span>
-      <img src="img/nightfall-2.png" alt="โปสเตอร์ Nightfall Cup 2027" style="object-position:50% 30%">
-      <div class="txt pad"><span class="eyebrow"><span class="flame" aria-hidden="true"></span>Project 02 · Graphic design</span><h1 class="display">GRAPHIC DESIGN</h1><div class="outline">POSTER · TYPE · RETOUCH</div></div>
+  <section class="view p05" data-view="p05" aria-label="Project 01" hidden>
+    <div class="phero"><span class="tabn">01</span>
+      <img src="img/grad-poster.jpg" alt="โปสเตอร์รับปริญญา" style="object-position:50% 30%">
+      <div class="txt pad"><span class="eyebrow"><span class="flame" aria-hidden="true"></span>Project 01 · Graphic design</span><h1 class="display">GRAPHIC DESIGN</h1><div class="outline">POSTER · TYPE · RETOUCH</div></div>
     </div>
     <div class="section pad">
       <dl class="meta">
@@ -1352,15 +1411,15 @@ body::before,body::after{display:none!important}
       <div class="chips"><span class="chip">AFFINITY</span><span class="chip">POSTER 9:16</span><span class="chip">LIQUID TEXTURE</span><span class="chip">GLOW TYPE</span><span class="chip">CHANNEL BRANDING</span></div>
     </div>
     <div class="section pad">
-      <a class="btn" href="#p04">Next project: PlayMaker.TOE →</a>
+      <a class="btn" href="#p03">Next project: Video editing →</a>
     </div>
   </section>
 
   <!-- PROJECT 06 -->
-  <section class="view p06" data-view="p06" aria-label="Project 05" hidden>
-    <div class="phero"><span class="tabn">05</span>
+  <section class="view p06" data-view="p06" aria-label="Project 04" hidden>
+    <div class="phero"><span class="tabn">04</span>
       <img src="img/mv-thumb.jpg" alt="ภาพปก MV" style="object-position:45% 50%">
-      <div class="txt pad"><span class="eyebrow">Project 05 · Music video</span><h1 class="display">FINAL PROJECT MV</h1><div class="outline">PRODUCER · STORYBOARD · SET</div></div>
+      <div class="txt pad"><span class="eyebrow">Project 04 · Music video</span><h1 class="display">FINAL PROJECT MV</h1><div class="outline">PRODUCER · STORYBOARD · SET</div></div>
     </div>
     <div class="clap" aria-hidden="true"></div>
     <div class="section pad">
@@ -1408,7 +1467,7 @@ body::before,body::after{display:none!important}
       <div class="chips"><span class="chip">PRODUCING</span><span class="chip">LOCATION SCOUTING</span><span class="chip">STORYBOARD</span><span class="chip">SHOT PLANNING</span><span class="chip">SET DESIGN</span><span class="chip">EDIT SUPPORT</span><span class="chip">PROCREATE</span></div>
     </div>
     <div class="section pad">
-      <a class="btn" href="#p01">Next project: E-Sports event →</a>
+      <a class="btn" href="#p04">Next project: PlayMaker.TOE →</a>
     </div>
   </section>
 
@@ -1451,15 +1510,9 @@ body::before,body::after{display:none!important}
       <div class="chips" style="margin-top:4px"><span class="chip">AUDIO INTERFACE</span><span class="chip">SOUNDPLANT</span><span class="chip">INTERACTIVE PROJECTION</span><span class="chip">TEAMWORK</span></div>
     </div>
     <div class="section pad reveal">
-      <h2 class="h-sec">AI tools <small>WORKFLOW</small></h2>
-      <p style="margin:0">ผมเป็นคนกำหนดคอนเซ็ปต์ เลือกงาน และตัดสินใจเรื่องดีไซน์เอง ใช้ AI เป็นผู้ช่วยให้ทำงานเร็วขึ้น แล้วตรวจและแก้ทุกอย่างก่อนนำไปใช้จริง</p>
-      <div class="apps">
-        <div class="app"><img src="img/app-claude.png" alt="Claude"><div><b>Claude</b><span>เรียบเรียงข้อความที่ผมเขียนให้กระชับ และสรุปงาน</span></div></div>
-        <div class="app"><img src="img/app-claude-design.png" alt="Claude Design"><div><b>Claude Design</b><span>ร่างเลย์เอาต์ให้เลือก ส่วนธีม ฟอนต์ และลำดับงานในเว็บนี้ผมเป็นคนกำหนด</span></div></div>
-        <div class="app"><img src="img/app-claude-code.png" alt="Claude Code"><div><b>Claude Code</b><span>ช่วยเขียนโค้ดตามแบบที่ผมวางไว้ แล้วผมทดสอบและปรับเอง ทั้งเว็บนี้และสคริปต์ TouchDesigner</span></div></div>
-        <div class="app"><img src="img/app-chatgpt.png" alt="ChatGPT"><div><b>ChatGPT</b><span>ระดมไอเดียตั้งต้นก่อนเริ่มร่างงาน</span></div></div>
-        <div class="app"><img src="img/app-gemini.png" alt="Gemini"><div><b>Gemini</b><span>ค้นข้อมูลอ้างอิงประกอบงาน</span></div></div>
-      </div>
+      <h2 class="h-sec">AI tools <small>ASSIST ONLY</small></h2>
+      <p class="ai-line">ใช้ Claude, ChatGPT และ Gemini ช่วยระดมไอเดีย เรียบเรียงข้อความ และช่วยเขียนโค้ด ส่วนคอนเซ็ปต์ ดีไซน์ การตัดต่อ และการตัดสินใจทั้งหมดผมทำเอง</p>
+      <div class="ai-icons" aria-hidden="true"><img src="img/app-claude.png" alt=""><img src="img/app-chatgpt.png" alt=""><img src="img/app-gemini.png" alt=""></div>
     </div>
     <div class="section pad"><a class="btn" href="https://thamtarit2546-spec.github.io/tarit-portfolio/resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a><a class="btn solid" href="#contact">Contact me →</a></div>
   </section>
@@ -1474,6 +1527,7 @@ body::before,body::after{display:none!important}
     <div class="section pad">
       <span class="eyebrow">Open to work</span>
       <h2 class="h-sec">Part-Time · Hybrid work</h2>
+      <p class="exp-line">ผมกำลังมองหาโอกาสทำงานจริงในทีมมืออาชีพ เพื่อนำทักษะด้านกราฟิกและการตัดต่อมาใช้กับงานจริง และพร้อมเรียนรู้จากทีมอย่างเต็มที่<span lang="en">Looking for real-world experience in a professional team, ready to learn fast and contribute from day one.</span></p>
       <p>กำลังมองหางาน Part-Time แบบ Hybrid ในตำแหน่ง <b>Graphic Designer</b> หรือ <b>Video Editor</b> สิ่งที่ทำได้:</p>
       <ul class="bullets">
         <li><b>ตัดต่อวิดีโอ</b> รายการ สารคดีสั้น และ Reels</li>
@@ -1489,9 +1543,8 @@ body::before,body::after{display:none!important}
       <h2 class="h-sec">Get in touch</h2>
       <dl class="stack" style="margin:0">
         <div class="crow"><div><dt>EMAIL</dt><dd><a href="mailto:thamtarit2546@gmail.com">thamtarit2546@gmail.com</a></dd></div><button data-copy>Copy</button></div>
-        <div class="crow"><div><dt>INSTAGRAM</dt><dd><a href="https://www.instagram.com/thnxpdk__/" target="_blank" rel="noopener">@thnxpdk__</a></dd></div><button data-copy>Copy</button></div>
+        <div class="crow"><div><dt>INSTAGRAM (WORK)</dt><dd><a href="https://www.instagram.com/playmakers.toe/" target="_blank" rel="noopener">@playmakers.toe</a></dd></div><button data-copy>Copy</button></div>
         <div class="crow"><div><dt>PHONE</dt><dd><a href="tel:0632315637">063-231-5637</a></dd></div><button data-copy>Copy</button></div>
-        <div class="crow"><div><dt>FACEBOOK</dt><dd>Tarit Tham</dd></div><button data-copy>Copy</button></div>
       </dl>
       <a class="btn" href="#home">Back to home →</a>
     </div>
@@ -1512,6 +1565,7 @@ body::before,body::after{display:none!important}
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ดูรูป">
   <img id="lb-img" alt="">
+  <p class="lb-note" id="lb-note" hidden>อยากได้เป็นไฟล์ PDF ไปที่หน้าสุดท้าย (Contact) แล้วกด Resume (PDF) <a href="#contact" id="lb-go">ไปหน้า Contact →</a></p>
   <div class="bar"><button id="lb-prev" aria-label="รูปก่อนหน้า">←</button><span class="count" id="lb-count"></span><button id="lb-next" aria-label="รูปถัดไป">→</button></div>
   <button class="btn" id="lb-close" style="padding:10px 26px 7px">Close</button>
 </div>
@@ -1554,7 +1608,7 @@ body::before,body::after{display:none!important}
   // count-up stats
   var counted = false;
   function countUp() {
-    if (counted || reduce) return; counted = true;
+    return; // show the real numbers straight away
     document.querySelectorAll('#stats b').forEach(function (el) {
       var target = +el.getAttribute('data-n'), t0 = null;
       function f(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 900); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }
@@ -1645,6 +1699,21 @@ body::before,body::after{display:none!important}
     buzz(); if (visited > 1) history.back(); else location.hash = 'works';
   });
 
+  // home main image: change every 3 seconds (tap to pause; still for reduced motion)
+  (function () {
+    var box = document.getElementById('mast-rot'); if (!box) return;
+    var imgs = box.querySelectorAll('img'), dots = box.querySelectorAll('.rot-dots i'), i = 0, paused = false;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    box.addEventListener('click', function () { paused = !paused; box.classList.toggle('paused', paused); });
+    setInterval(function () {
+      if (document.hidden || paused) return;
+      imgs[i].classList.remove('on'); dots[i].classList.remove('on');
+      i = (i + 1) % imgs.length;
+      imgs[i].classList.add('on'); dots[i].classList.add('on');
+    }, 3000);
+  })();
+  document.addEventListener('click', function (e) { if (e.target.id === 'lb-go') document.getElementById('lb').hidden = true; });
+
   // lightbox
   var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCount = document.getElementById('lb-count');
   var list = [], idx = 0, lastFocus = null;
@@ -1656,6 +1725,8 @@ body::before,body::after{display:none!important}
     var btns = Array.prototype.slice.call(g.querySelectorAll('button'));
     list = btns.map(function (x) { var im = x.querySelector('img'); return { src: x.getAttribute('data-src'), alt: im ? im.alt : '' }; });
     idx = btns.indexOf(btn); lastFocus = btn; lb.hidden = false; render();
+    document.getElementById('lb-note').hidden = !g.hasAttribute('data-note');
+    lb.querySelector('.bar').style.display = list.length < 2 ? 'none' : '';
     document.getElementById('lb-close').focus();
   });
   function step(d) { idx = (idx + d + list.length) % list.length; render(); }
